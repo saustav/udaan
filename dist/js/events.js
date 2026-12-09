@@ -37,7 +37,7 @@
         description:
           "UDAAN bid farewell to outgoing Film Development Board Chairman Dinesh DC and presented a plaque of appreciation for the support that helped pave the way for UDAAN's formation.",
         descriptionShort:
-          "Plaque of appreciation for outgoing FDB Chairman Dinesh DC (2081–2083), a founding supporter of UDAAN.",
+          "Plaque of appreciation for outgoing FDB Chairman Dinesh DC (2081–2083 BS / 2024–2026), a founding supporter of UDAAN.",
         href: "news/farewell-dinesh-dc-film-development-board.html",
         image: "assets/news/dinesh-dc-farewell-udaan-640.webp",
         badge: "Recognition · Completed",
@@ -102,7 +102,7 @@
         title: "FDB 10-Day Drone Training",
         titleFull: "FDB 10-Day Drone Training 2026",
         date: "2026-04-06",
-        dateLabel: "Sunday, 6 April 2026",
+        dateLabel: "Monday, 6 April 2026",
         dateShort: { day: "6", month: "Apr", year: "2026" },
         dateGrid: "APR 6, 2026",
         location: "Film Development Board, Kathmandu",
