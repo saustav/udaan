@@ -231,7 +231,7 @@ window.UDAAN_SITE_CONFIG = {
       (isActive ? ' aria-current="page"' : "") +
       ">" +
       link.label +
-      '<span class="material-symbols-outlined text-base leading-none transition-transform duration-200 motion-reduce:transition-none group-hover:rotate-180">expand_more</span>' +
+      '<span class="material-symbols-outlined text-base leading-none transition-transform duration-200 motion-reduce:transition-none group-hover:rotate-180" aria-hidden="true">expand_more</span>' +
       "</a>" +
       '<div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50 motion-reduce:transition-none">' +
       '<div class="bg-surface-bright rounded-xl shadow-card-hover border border-outline-variant py-2 min-w-[260px] overflow-hidden">' +
@@ -334,7 +334,7 @@ window.UDAAN_SITE_CONFIG = {
       renderMemberActions(false) +
       '<button type="button" id="mobile-menu-btn" class="lg:hidden flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-xl text-on-surface hover:bg-surface-container transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-expanded="false" aria-controls="mobile-menu">' +
       '<span class="sr-only">Toggle menu</span>' +
-      '<span class="material-symbols-outlined text-2xl" id="menu-icon-open">menu</span>' +
+      '<span class="material-symbols-outlined text-2xl" id="menu-icon-open" aria-hidden="true">menu</span>' +
       "</button></div></div>" +
       '<div id="mobile-menu" class="hidden lg:hidden mt-2 bg-surface-bright/95 backdrop-blur-md rounded-2xl border border-outline-variant/60 shadow-nav overflow-hidden">' +
       '<div class="flex flex-col p-4">' +
@@ -547,9 +547,9 @@ window.UDAAN_SITE_CONFIG = {
       '<p class="font-semibold text-white mb-5 font-headline">Office</p>' +
       '<ul class="space-y-4 text-sm text-white/70">' +
       '<li class="flex items-start gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0" aria-hidden="true">location_on</span><address class="not-italic">Ward No. 29, Kathmandu Metropolitan City<br/>Kathmandu, Bagmati Province, Nepal</address></li>' +
-      '<li class="flex items-start gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0">account_balance</span><span>Registered with:<br/>District Administration Office<br/>Babarmahal, Kathmandu</span></li>' +
-      '<li class="flex items-center gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0">call</span><a class="hover:text-white transition-colors duration-200 cursor-pointer" href="tel:+977145369808">Phone: 01-4536-9808</a></li>' +
-      '<li class="flex items-center gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0">alternate_email</span><a class="hover:text-white transition-colors duration-200 cursor-pointer" href="' + base + 'contact.html" data-u="info" data-d="udaan.org.np" aria-label="Email UDAAN (info at udaan dot org dot np)"><span class="udaan-email-text" data-u="info" data-d="udaan.org.np" aria-hidden="true"></span></a></li>' +
+      '<li class="flex items-start gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0" aria-hidden="true">account_balance</span><span>Registered with:<br/>District Administration Office<br/>Babarmahal, Kathmandu</span></li>' +
+      '<li class="flex items-center gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0" aria-hidden="true">call</span><a class="hover:text-white transition-colors duration-200 cursor-pointer" href="tel:+977145369808">Phone: 01-4536-9808</a></li>' +
+      '<li class="flex items-center gap-3"><span class="material-symbols-outlined text-accent text-lg shrink-0" aria-hidden="true">alternate_email</span><a class="hover:text-white transition-colors duration-200 cursor-pointer" href="' + base + 'contact.html" data-u="info" data-d="udaan.org.np" aria-label="Email UDAAN (info at udaan dot org dot np)"><span class="udaan-email-text" data-u="info" data-d="udaan.org.np" aria-hidden="true"></span></a></li>' +
       "</ul></div>" +
       "<div>" +
       '<p class="font-semibold text-white mb-5 font-headline">Stay Updated</p>' +
