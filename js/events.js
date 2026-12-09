@@ -102,7 +102,7 @@
         title: "FDB 10-Day Drone Training",
         titleFull: "FDB 10-Day Drone Training 2026",
         date: "2026-04-06",
-        dateLabel: "Sunday, 6 April 2026",
+        dateLabel: "Monday, 6 April 2026",
         dateShort: { day: "6", month: "Apr", year: "2026" },
         dateGrid: "APR 6, 2026",
         location: "Film Development Board, Kathmandu",
