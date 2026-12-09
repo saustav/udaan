@@ -565,8 +565,15 @@ body.mobile-menu-open {
   }
 }
 
+/* Desktop menu: smaller gap so six links fit; em max-width grows with the visitor's text size (1120px at 16px) */
+@media (min-width: 1024px) and (max-width: 69.99em) {
+  #site-nav .site-nav-bar > div:nth-child(2) {
+    gap: 0.875rem;
+  }
+}
+
 #site-nav #mobile-menu {
-  max-height: min(70dvh, calc(100dvh - 6.5rem - env(safe-area-inset-top, 0px)));
+  max-height: min(82dvh, calc(100dvh - 6.5rem - env(safe-area-inset-top, 0px)));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
