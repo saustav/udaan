@@ -423,13 +423,13 @@ window.UDAAN_SITE_CONFIG = {
     renderMobileMemberBar(activePage);
 
     container.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var link = e.target.closest('a[href$="index.html"]');
       if (!link) return;
-      var path = window.location.pathname.split("/").pop() || "index.html";
-      if (path === "index.html" || path === "") {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      var norm = function (p) { return p.replace(/index\.html$/, ""); };
+      if (norm(new URL(link.href, window.location.href).pathname) !== norm(window.location.pathname)) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 })();
