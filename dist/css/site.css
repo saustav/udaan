@@ -468,6 +468,40 @@ body {
   outline-offset: 2px;
 }
 
+/* Keyboard focus on navy areas (footer, CTA bands, dark hero photos): white ring */
+#site-footer :focus-visible,
+.bg-primary :focus-visible,
+[data-udaan-hero] :focus-visible {
+  outline-color: #fff;
+}
+
+/* There, drop the Tailwind white ring so it doesn't fuse with the outline */
+#site-footer .focus-visible\:ring-white:focus-visible,
+.bg-primary .focus-visible\:ring-white:focus-visible,
+[data-udaan-hero] .focus-visible\:ring-white:focus-visible {
+  box-shadow: none;
+}
+
+/* When the browser scrolls to a focused element, keep it (and its ring) clear of
+   the fixed header (top offset + bar height 4rem, 5rem from 640px, + a small gap)
+   and of the bottom edge of the screen */
+html {
+  scroll-padding-top: calc(max(1rem, env(safe-area-inset-top, 0px)) + 4rem + 0.75rem);
+  scroll-padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: calc(max(1rem, env(safe-area-inset-top, 0px)) + 5rem + 0.75rem);
+  }
+}
+
+/* That padding also keeps in-page link targets clear of the header, which the
+   scroll-mt-28 sections did themselves: don't add both */
+.scroll-mt-28 {
+  scroll-margin-top: 0;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -743,6 +777,11 @@ footer {
 @media (max-width: 1023px) {
   body:has(#site-nav:not([data-page="contact"])) {
     padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Keep focused elements clear of the member bar too (same space as above) */
+  html:has(#site-nav:not([data-page="contact"])) {
+    scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
