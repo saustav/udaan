@@ -171,6 +171,7 @@ window.UDAAN_SITE_CONFIG = {
     },
     { id: "events", label: "Events", href: "events.html" },
     { id: "news", label: "News", href: "news/" },
+    { id: "contact", label: "Contact", href: "contact.html" },
   ];
 
   var MEMBER_JOIN_URL = "/join/";
