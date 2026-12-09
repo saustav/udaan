@@ -132,18 +132,16 @@
         dateGrid: "JAN 20, 2026",
         location: "Film Development Board of Nepal, Chabahil",
         description:
-          "UDAAN hosts a high-level national dialogue bringing together government, regulators, law enforcement, aviation, and the private sector to build a safe, innovative, and sustainable drone ecosystem.",
+          "UDAAN hosted a high-level national dialogue bringing together government, regulators, law enforcement, aviation, and the private sector to build a safe, innovative, and sustainable drone ecosystem.",
         descriptionShort:
           "National dialogue on regulatory frameworks, airspace security, and the future of drones in commerce, cinema, and emergency services.",
         href: "events/nepal-drone-seminar-2026.html",
         image:
           "assets/events/nepal-drone-seminar-2026.webp",
-        badge: "Panel Discussion",
-        tag: "Seminar",
-        tagStyle: "secondary",
+        badge: "Panel Discussion · Completed",
+        tag: "Completed",
+        tagStyle: "green",
         status: "completed",
-        registerUrl: "https://forms.gle/gA5v6WEN4GgPqzn78",
-        registrationTime: "Registration from 10:00 AM",
         cta: "Event Details",
         accent: "secondary",
         category: "advocacy",
