@@ -219,7 +219,7 @@
       actionsHtml +=
         '<a class="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-full font-bold text-sm hover:bg-primary-container transition-all" href="' +
         escapeHtml(event.registerUrl) +
-        '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span></a>';
+        '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in a new tab)</span></a>';
     }
     actionsHtml +=
       '<a class="inline-flex items-center gap-2 text-secondary font-bold text-sm hover:underline" href="' +
@@ -320,7 +320,7 @@
       (event.registerUrl && event.status !== "completed"
         ? '<a class="btn-primary inline-flex items-center gap-2" href="' +
           escapeHtml(event.registerUrl) +
-          '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>'
+          '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in a new tab)</span></a>'
         : "") +
       '<a class="btn-secondary inline-flex items-center gap-2" href="' +
       escapeHtml(event.href) +
