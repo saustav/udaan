@@ -5,9 +5,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,7 +50,7 @@ jobs:
           grep -c "app.css?v=${V}" index.html
 
       - name: Deploy site files to cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        uses: SamKirkland/FTP-Deploy-Action@a51268f67f6605236975928ae28b0f7e9971d50a # v4.3.6
         with:
           server: ${{ secrets.CPANEL_FTP_HOST }}
           username: ${{ secrets.CPANEL_FTP_USERNAME }}
@@ -68,3 +76,18 @@ jobs:
             css/tailwind-src.css
             .cpanel.yml
             **/*.md
+
+      - name: Check the live site after deploy
+        run: |
+          V="${GITHUB_SHA::8}"
+          for i in 1 2 3 4 5 6; do
+            if page=$(curl -fsS --max-time 20 https://udaan.org.np/) && [[ "$page" == *"app.css?v=${V}"* ]]; then echo "Home page is serving version ${V}"; break; fi
+            if [ "$i" = 6 ]; then
+              echo "Last answer: $(grep -o -m 1 '<title>[^<]*' <<<"$page" || echo 'no title'), $(grep -o -m 1 'app\.css?v=[0-9a-f]*' <<<"$page" || echo 'no app.css link')"
+              echo "::error::https://udaan.org.np/ is not serving version ${V}"; exit 1
+            fi
+            sleep 10
+          done
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://udaan.org.np/api/contact.php || true)
+          echo "api/contact.php answered GET with HTTP ${code}"
+          test "${code}" = 405 || { echo "::error::api/contact.php should answer GET with 405 (POST only)"; exit 1; }
