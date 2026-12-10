@@ -9,13 +9,24 @@
 }
 
 /* Arial stand-ins (above and below) shown until the web fonts load. Sizes
-   match each web font's text width, regular and bold measured separately, so
-   lines wrap the same way before and after the swap and nothing jumps. */
+   match each web font's text width, regular, semibold and bold measured
+   separately, so lines wrap the same way before and after the swap and
+   nothing jumps. */
 @font-face {
   font-family: "Lexend Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT");
-  font-weight: 600 900;
-  size-adjust: 107%;
+  font-weight: 600;
+  size-adjust: 104%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700 900;
+  size-adjust: 106.6%;
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
@@ -50,7 +61,7 @@
   src: local("Arial Bold"), local("Arial-BoldMT");
   font-weight: 600 900;
   unicode-range: U+0041-005A, U+0061-007A;
-  size-adjust: 86%;
+  size-adjust: 85%;
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
@@ -67,6 +78,125 @@
   line-gap-override: 0%;
 }
 
+/* Badge spaces and punctuation: Arial Bold spaces are much wider than
+   Source Sans 3 spaces, and its full stops and slashes narrower. Line
+   heights stay as with the stand-in above. */
+@font-face {
+  font-family: "Source Sans 3 Caps Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  unicode-range: U+0020;
+  size-adjust: 72%;
+  ascent-override: 112.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Caps Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  unicode-range: U+0021-002F, U+003A-0040;
+  size-adjust: 105%;
+  ascent-override: 77.1%;
+  descent-override: 18.9%;
+  line-gap-override: 0%;
+}
+
+/* Roboto stand-ins for Android phones, which have no Arial: same idea as
+   the Arial ones above. Sizes were tuned so this site's text wraps as with
+   the web fonts; line metrics match the web font's, so text sits at the
+   same height. Phones with only the regular Roboto file use it for bold. */
+@font-face {
+  font-family: "Source Sans 3 Roboto Fallback";
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 93%;
+  ascent-override: 110.1%;
+  descent-override: 43%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Roboto Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 600;
+  size-adjust: 93.6%;
+  ascent-override: 109.4%;
+  descent-override: 42.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Roboto Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 700 900;
+  size-adjust: 96.6%;
+  ascent-override: 106%;
+  descent-override: 41.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Roboto Fallback";
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 100 500;
+  size-adjust: 109%;
+  ascent-override: 91.7%;
+  descent-override: 22.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Roboto Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 600;
+  size-adjust: 111.5%;
+  ascent-override: 89.7%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Roboto Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 700 900;
+  size-adjust: 114.2%;
+  ascent-override: 87.6%;
+  descent-override: 21.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Caps Roboto Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 600 900;
+  unicode-range: U+0030-0039, U+0041-005A, U+0061-007A;
+  size-adjust: 92.9%;
+  ascent-override: 110.2%;
+  descent-override: 43.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Caps Roboto Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  font-weight: 600 900;
+  unicode-range: U+0020;
+  size-adjust: 80.5%;
+  ascent-override: 127.2%;
+  descent-override: 49.7%;
+  line-gap-override: 0%;
+}
+
+/* Icons: until the icon font arrives, draw the icon names ("arrow_forward")
+   at zero size instead of as cut-off letters. */
+@font-face {
+  font-family: "Material Symbols Blank";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"), local("Helvetica"), local("DejaVu Sans"), local("Liberation Sans");
+  size-adjust: 0%;
+}
+
 :root {
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -77,18 +207,33 @@
 }
 
 body {
-  font-family: "Source Sans 3", "Source Sans 3 Fallback", system-ui, sans-serif;
+  font-family: "Source Sans 3", "Source Sans 3 Fallback", "Source Sans 3 Roboto Fallback", system-ui, sans-serif;
 }
 
 .font-headline,
 .font-label {
-  font-family: "Lexend", "Lexend Fallback", system-ui, sans-serif;
+  font-family: "Lexend", "Lexend Fallback", "Lexend Roboto Fallback", system-ui, sans-serif;
 }
 
+/* Google's icon stylesheet, which loads after this file, sets the values
+   from font-weight to -webkit-font-smoothing below on every icon (24px,
+   inline-block, no inherited caps or letter spacing), overriding the text-*
+   size classes. Setting them here too gives icons their final size at first
+   paint, so nothing moves when that stylesheet arrives. */
 .material-symbols-outlined {
-  font-family: "Material Symbols Outlined", sans-serif;
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-  display: inline-flex;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: "liga";
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
   align-items: center;
   justify-content: center;
   width: 1em;
@@ -98,6 +243,34 @@ body {
   overflow: hidden;
   flex-shrink: 0;
   color: currentColor;
+}
+
+/* More specific than Google's rule, which sets the icon font alone, so the
+   blank stand-in still applies once that stylesheet has loaded */
+html .material-symbols-outlined {
+  font-family: "Material Symbols Outlined", "Material Symbols Blank", sans-serif;
+}
+
+/* While the icon font is missing (nav.js sets icon-font-pending until it has
+   loaded, for good if it is blocked), the menu button and slider arrows draw
+   the same Material Symbols shapes so they never show up blank */
+.icon-font-pending #menu-icon-open,
+.icon-font-pending .udaan-hero__nav-btn .material-symbols-outlined {
+  background-color: currentColor;
+  -webkit-mask: var(--icon-shape) center / contain no-repeat;
+  mask: var(--icon-shape) center / contain no-repeat;
+}
+
+.icon-font-pending #menu-icon-open {
+  --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z'/%3E%3C/svg%3E");
+}
+
+.icon-font-pending .udaan-hero__nav-btn[aria-label="Previous slide"] .material-symbols-outlined {
+  --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z'/%3E%3C/svg%3E");
+}
+
+.icon-font-pending .udaan-hero__nav-btn[aria-label="Next slide"] .material-symbols-outlined {
+  --icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z'/%3E%3C/svg%3E");
 }
 
 /* Icon names (e.g. "location_on") are not copied with the text around them */
@@ -215,7 +388,7 @@ body {
   background: rgba(20, 44, 141, 0.12);
   border: 1px solid rgba(20, 44, 141, 0.2);
   border-radius: 9999px;
-  font-family: "Source Sans 3", "Source Sans 3 Caps Fallback", "Source Sans 3 Fallback", system-ui, sans-serif;
+  font-family: "Source Sans 3", "Source Sans 3 Caps Fallback", "Source Sans 3 Fallback", "Source Sans 3 Caps Roboto Fallback", "Source Sans 3 Roboto Fallback", system-ui, sans-serif;
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -827,8 +1000,6 @@ main[tabindex="-1"]:focus {
 }
 
 .section-deco-icon {
-  font-size: var(--text-display);
-  line-height: 1;
   transform: scale(4);
   transform-origin: center;
 }
@@ -997,10 +1168,6 @@ footer {
 .mobile-member-bar__link:focus-visible {
   outline: 2px solid #142c8d;
   outline-offset: 2px;
-}
-
-.mobile-member-bar__icon {
-  font-size: var(--text-xl);
 }
 
 @media (max-width: 1023px) {
