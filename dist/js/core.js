@@ -522,6 +522,35 @@ window.UDAAN_SITE_CONFIG = {
     });
   }
 
+  // Icons stay blank until Google's icon font has loaded (for good if it is
+  // blocked). Mark the page meanwhile so CSS can draw the menu button and the
+  // slider arrows instead.
+  function watchIconFont() {
+    var fonts = document.fonts;
+    if (!fonts || !fonts.forEach || !fonts.addEventListener) return;
+    var root = document.documentElement;
+
+    function update() {
+      var loaded = false;
+      fonts.forEach(function (face) {
+        if (face.status === "loaded" && face.family.replace(/["']/g, "") === "Material Symbols Outlined") {
+          loaded = true;
+        }
+      });
+      if (!loaded) return;
+      root.classList.remove("icon-font-pending");
+      fonts.removeEventListener("loadingdone", update);
+      window.removeEventListener("load", update);
+    }
+
+    root.classList.add("icon-font-pending");
+    fonts.addEventListener("loadingdone", update);
+    window.addEventListener("load", update);
+    update();
+  }
+
+  watchIconFont();
+
   document.addEventListener("DOMContentLoaded", function () {
     var container = document.getElementById("site-nav");
     if (!container) return;
