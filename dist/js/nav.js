@@ -70,7 +70,7 @@
       .join("");
 
     return (
-      '<div class="relative group">' +
+      '<div class="nav-dropdown relative group">' +
       '<a class="' +
       triggerClass +
       ' flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-1 py-1" href="' +
@@ -168,6 +168,7 @@
 
     container.innerHTML =
       '<nav class="fixed z-50 inset-x-0 site-gutter" aria-label="Main navigation">' +
+      '<div class="mobile-menu-backdrop" aria-hidden="true"></div>' +
       '<div class="site-nav-bar flex justify-between items-center bg-surface-bright/90 backdrop-blur-md shadow-nav rounded-2xl border border-outline-variant/60 px-4 sm:px-6 w-full max-w-7xl">' +
       '<a class="flex items-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg" href="' +
       base +
@@ -213,12 +214,77 @@
     }
   }
 
-  // Mark the open phone menu when its link list is taller than the box and scrolls
+  // Mark the open phone menu when its link list is taller than the box and scrolls,
+  // and while more links are hidden below
   function updateMobileMenuScrollHint(menu) {
     var links = menu.querySelector(".mobile-menu-links");
     if (!links) return;
     var scrolls = !menu.classList.contains("hidden") && links.scrollHeight > links.clientHeight + 1;
     menu.classList.toggle("mobile-menu--scrolls", scrolls);
+    menu.classList.toggle(
+      "mobile-menu--more",
+      scrolls && links.scrollTop + links.clientHeight < links.scrollHeight - 1
+    );
+  }
+
+  // Desktop Programs dropdown: Escape hides it (even while hovered) and returns
+  // focus to "Programs"; it opens again when the pointer or focus comes back
+  function setupDropdowns(container) {
+    container.querySelectorAll(".nav-dropdown").forEach(function (group) {
+      var trigger = group.querySelector("a");
+
+      group.addEventListener("mouseenter", function () {
+        group.classList.remove("nav-dropdown--dismissed");
+      });
+
+      group.addEventListener("focusin", function (event) {
+        if (!event.relatedTarget || !group.contains(event.relatedTarget)) {
+          group.classList.remove("nav-dropdown--dismissed");
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        var hasFocus = group.contains(document.activeElement);
+        if (!hasFocus && !group.matches(":hover")) return;
+        group.classList.add("nav-dropdown--dismissed");
+        if (hasFocus) trigger.focus();
+      });
+    });
+  }
+
+  // "Skip to main content": first stop for keyboard users, shown only when focused.
+  // Added outside #site-nav so the pre-rendered HTML never holds a second copy.
+  function addSkipLink() {
+    var main = document.querySelector("main");
+    if (!main || document.querySelector(".skip-link")) return;
+
+    if (!main.id) main.id = "main";
+
+    var link = document.createElement("a");
+    link.className = "skip-link";
+    // Full path: pages in subfolders use <base href="../">, so a bare "#main" would open the home page
+    link.href = window.location.pathname + window.location.search + "#" + main.id;
+    link.textContent = "Skip to main content";
+    // <main> is focusable only while the skip link sends focus there, so clicks
+    // on page text don't move the Tab starting point back to the top
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (!main.hasAttribute("tabindex")) {
+        main.setAttribute("tabindex", "-1");
+        main.addEventListener(
+          "blur",
+          function () {
+            main.removeAttribute("tabindex");
+          },
+          { once: true }
+        );
+      }
+      main.focus({ preventScroll: true });
+      main.scrollIntoView();
+    });
+
+    document.body.insertBefore(link, document.body.firstChild);
   }
 
   function renderMobileMemberBar(activePage) {
@@ -253,6 +319,13 @@
       setMobileMenuOpen(container, menu.classList.contains("hidden"));
     });
 
+    var menuLinks = menu.querySelector(".mobile-menu-links");
+    if (menuLinks) {
+      menuLinks.addEventListener("scroll", function () {
+        updateMobileMenuScrollHint(menu);
+      });
+    }
+
     menu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         setMobileMenuOpen(container, false);
@@ -261,8 +334,27 @@
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !menu.classList.contains("hidden")) {
+        var active = document.activeElement;
+        setMobileMenuOpen(container, false);
+        if (!active || active === document.body || container.contains(active)) {
+          btn.focus();
+        }
+      }
+    });
+
+    // Tabbing out of the header while the menu is open closes it (focus stays where it went)
+    container.addEventListener("focusout", function (event) {
+      if (menu.classList.contains("hidden")) return;
+      if (event.relatedTarget && !container.contains(event.relatedTarget)) {
         setMobileMenuOpen(container, false);
       }
+    });
+
+    // Tapping or clicking anywhere outside the open menu (incl. the backdrop) closes it
+    document.addEventListener("click", function (event) {
+      if (menu.classList.contains("hidden")) return;
+      if (menu.contains(event.target) || btn.contains(event.target)) return;
+      setMobileMenuOpen(container, false);
     });
 
     window.addEventListener("resize", function () {
@@ -280,8 +372,10 @@
 
     var activePage = container.dataset.page || resolveActivePage();
 
+    addSkipLink();
     renderNav(container);
     setupMobileMenu(container);
+    setupDropdowns(container);
     renderMobileMemberBar(activePage);
 
     container.addEventListener("click", function (e) {
