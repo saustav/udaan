@@ -74,6 +74,12 @@ jobs:
             package-lock.json
             tailwind.config.js
             css/tailwind-src.css
+            css/tailwind.css
+            css/site.css
+            js/site-config.js
+            js/social.js
+            js/nav.js
+            js/footer.js
             .cpanel.yml
             **/*.md
 
