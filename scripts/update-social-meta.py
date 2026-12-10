@@ -40,6 +40,7 @@ OVERRIDES = {
     "news/farewell-dinesh-dc-film-development-board.html": ("assets/news/dinesh-dc-farewell-udaan.webp", 0.45),
     "news/udaan-meets-kmc-acting-mayor.html": ("assets/news/udaan-kmc-acting-mayor-2.webp", 0.4),
     "news/udaan-meets-minister-gupta.html": ("assets/images/udaan-meets-minister-gupta.webp", 0.2),
+    "programs/dmd.html": ("assets/images/disaster-response-drone.webp", 0.5),
 }
 # Organiser for events UDAAN did not host itself (default: UDAAN).
 EVENT_ORGANIZER = {
