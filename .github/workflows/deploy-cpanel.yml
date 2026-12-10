@@ -18,12 +18,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0  # full history, for each page's last-modified date
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -36,9 +36,10 @@ jobs:
       - name: Write each page's last-modified date (from git history)
         run: python3 scripts/update-modified-dates.py
 
+      # Fails the deploy if a page has a JavaScript error or loses its menu or footer.
       - name: Pre-render JavaScript content into the HTML (for crawlers and AI)
         run: |
-          pip install --quiet playwright
+          pip install --quiet playwright==1.65.3  # Chromium 159 (build 1255); update on purpose
           python -m playwright install --with-deps chromium
           python3 scripts/prerender.py
 
