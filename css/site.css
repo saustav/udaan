@@ -1,7 +1,21 @@
 @font-face {
   font-family: "Lexend Fallback";
   src: local("Arial");
+  font-weight: 100 500;
   size-adjust: 108%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+/* Arial stand-ins (above and below) shown until the web fonts load. Sizes
+   match each web font's text width, regular and bold measured separately, so
+   lines wrap the same way before and after the swap and nothing jumps. */
+@font-face {
+  font-family: "Lexend Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  size-adjust: 107%;
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
@@ -10,7 +24,18 @@
 @font-face {
   font-family: "Source Sans 3 Fallback";
   src: local("Arial");
-  size-adjust: 100%;
+  font-weight: 100 500;
+  size-adjust: 92.5%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  size-adjust: 90%;
   ascent-override: 90%;
   descent-override: 22%;
   line-gap-override: 0%;
