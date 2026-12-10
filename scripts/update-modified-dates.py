@@ -26,9 +26,18 @@ content reached main:
 - Without usable history (shallow clone, no git) the page gets today's Nepal
   date and a GitHub Actions ::warning:: is printed; the deploy goes on.
 
-Privacy and Terms keep their own hand-written "Last updated" date, so they
-are skipped (no og:updated_time, so the footer shows no second date), as is
-404.html.
+Privacy and Terms keep their own hand-written "Last updated" date, so the
+page itself is left alone (no og:updated_time, so the footer shows no second
+date); 404.html is skipped.
+
+sitemap.xml: each <url> entry is rewritten as just <loc> + <lastmod>, the
+date above of the page whose <link rel="canonical"> is its <loc> (Privacy and
+Terms included); other tags such as <priority> or <changefreq> are not kept.
+A public page (not noindex) missing from the sitemap is added at the end. A
+second copy of a URL, or a <loc> that no current public page claims (page
+deleted or made noindex), is removed with a log line. XML comments are left
+as they are. A public page without a canonical link gets a ::warning::,
+since it cannot be listed.
 
 Runs in the deploy workflows (needs full history: checkout fetch-depth: 0).
 If you re-run scripts/update-social-meta.py locally, run this afterwards so
@@ -43,7 +52,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = ("dist/", "node_modules/", "design-system/", ".git/")
-SKIP_FILES = {"404.html", "privacy.html", "terms.html"}
+SKIP_FILES = {"404.html"}
+OWN_DATE_FILES = {"privacy.html", "terms.html"}  # dated in the sitemap only
+SITEMAP = ROOT / "sitemap.xml"
 NEPAL = datetime.timezone(datetime.timedelta(hours=5, minutes=45))
 
 # List pages whose visible lists are rendered from these data files
@@ -65,6 +76,9 @@ DATA_RE = re.compile(
 )
 ATTR_RE = re.compile(r"""([^\s=/>"']+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""")
 META_RE = re.compile(r"<meta\b[^>]*>", re.I)
+LINK_RE = re.compile(r"<link\b[^>]*>", re.I)
+# An XML comment (kept as it is) or one <url> entry with its indent and newline
+URL_RE = re.compile(r"<!--.*?-->|[ \t]*<url\b[^>]*>(.*?)</url>[ \t]*\n?", re.S)
 ICON_RE = re.compile(
     r"""<span\b[^>]*\bclass\s*=\s*["'][^"']*\bmaterial-symbols-[\w-]*[^"']*["'][^>]*>[^<]*</span>""", re.I
 )
@@ -169,6 +183,51 @@ def set_ld_modified(s, value):
                   fix, s, flags=re.S | re.I)
 
 
+def sitemap_url(s, rel):
+    """The page's canonical URL, or None if it is noindex or has none."""
+    if any(attrs(t).get("name", "").lower() == "robots" and "noindex" in attrs(t).get("content", "").lower()
+           for t in META_RE.findall(s)):
+        return None
+    url = next((attrs(t).get("href") for t in LINK_RE.findall(s)
+                if attrs(t).get("rel", "").lower() == "canonical"), None)
+    if not url:
+        print("::warning file=%s::%s has no <link rel=\"canonical\">, so it is left out of sitemap.xml" % (rel, rel))
+    return url
+
+
+def update_sitemap(pages):
+    """Set <lastmod> in sitemap.xml from pages ({canonical URL: date}); add
+    missing pages, drop the others. Returns True if the file changed."""
+    s = SITEMAP.read_text(encoding="utf-8")
+    seen = set()
+
+    def fix(m):
+        if m.group(1) is None:
+            return m.group(0)  # an XML comment
+        loc = re.search(r"<loc>\s*(.*?)\s*</loc>", m.group(1), re.S)
+        url = html.unescape(loc.group(1)) if loc else None
+        if url not in pages:
+            print("sitemap.xml: removing %s (no public page has this canonical URL)" % url)
+            return ""
+        if url in seen:
+            print("sitemap.xml: removing second copy of %s" % url)
+            return ""
+        seen.add(url)
+        return "  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (html.escape(url), pages[url])
+
+    new = URL_RE.sub(fix, s)
+    added = ""
+    for url in sorted(set(pages) - seen):
+        print("sitemap.xml: adding %s" % url)
+        added += "  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (html.escape(url), pages[url])
+    if added:
+        end = new.rfind("</urlset>")
+        new = new[:end] + added + new[end:]
+    if new != s:
+        SITEMAP.write_text(new, encoding="utf-8")
+    return new != s
+
+
 def main():
     today = datetime.datetime.now(NEPAL).date().isoformat()
     try:
@@ -178,6 +237,7 @@ def main():
     except (subprocess.CalledProcessError, FileNotFoundError):
         shallow, has_git = set(), False
     changed = 0
+    pages = {}  # canonical URL -> date, for sitemap.xml
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT).as_posix()
         if rel.startswith(SKIP_DIRS) or rel in SKIP_FILES:
@@ -188,6 +248,12 @@ def main():
                   "using today's Nepal date %s" % (rel, rel, today))
             date = today
         s = path.read_text(encoding="utf-8")
+        url = sitemap_url(s, rel)
+        if url:
+            pages[url] = date
+        print("%-58s %s" % (rel, date))
+        if rel in OWN_DATE_FILES:
+            continue
         new = set_meta(s, "og:updated_time", date)
         if any(attrs(t).get("property") == "og:type" and attrs(t).get("content") == "article"
                for t in META_RE.findall(new)):
@@ -196,7 +262,7 @@ def main():
         if new != s:
             path.write_text(new, encoding="utf-8")
             changed += 1
-        print("%-58s %s" % (rel, date))
+    changed += update_sitemap(pages)
     print("updated %d files" % changed)
 
 
