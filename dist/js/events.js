@@ -40,6 +40,7 @@
           "Plaque of appreciation for outgoing FDB Chairman Dinesh DC (2081–2083 BS / 2024–2026), a founding supporter of UDAAN.",
         href: "news/farewell-dinesh-dc-film-development-board.html",
         image: "assets/news/dinesh-dc-farewell-udaan-640.webp",
+        imageSrcset: "assets/news/dinesh-dc-farewell-udaan-400.webp 400w, assets/news/dinesh-dc-farewell-udaan-640.webp 640w",
         badge: "Recognition · Completed",
         tag: "Completed",
         tagStyle: "green",
@@ -64,6 +65,7 @@
           "Drone pilots supported search and rescue in coordination with NDRRMA and district authorities.",
         href: "news/flood-response-drone-pilots-2083.html",
         image: "assets/images/disaster-response-drone.webp",
+        imageSrcset: "assets/images/disaster-response-drone-320.webp 320w, assets/images/disaster-response-drone.webp 512w",
         badge: "Disaster Response · Completed",
         tag: "Completed",
         tagStyle: "green",
@@ -330,8 +332,17 @@
     );
   }
 
+  // Rendered width of a grid photo at each layout (sizes attribute): one
+  // column below 768px, two from 768px, three from 1024px. Photos that are
+  // also events hero slides keep the full-size file the hero already loads.
+  var GRID_SIZES =
+    "(min-width: 1344px) 404px, (min-width: 1024px) calc(33.3vw - 44px), (min-width: 768px) calc(50vw - 42px), (min-width: 640px) calc(100vw - 50px), calc(100vw - 34px)";
+
   function renderEventsGridCard(event) {
     var ctaLabel = event.status === "completed" ? "View Recap" : event.cta || "Event Details";
+    var srcsetAttr = event.imageSrcset
+      ? ' srcset="' + escapeHtml(event.imageSrcset) + '" sizes="' + GRID_SIZES + '"'
+      : "";
 
     return (
       '<a class="group bg-surface-bright rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-shadow duration-200 border border-outline-variant flex flex-col card-interactive" href="' +
@@ -341,7 +352,9 @@
       escapeHtml(event.title) +
       '" src="' +
       escapeHtml(event.image) +
-      '" loading="lazy"/><div class="absolute top-4 left-4 ' +
+      '"' +
+      srcsetAttr +
+      ' loading="lazy"/><div class="absolute top-4 left-4 ' +
       tagClass(event.tagStyle) +
       ' px-3 py-1 text-xs font-semibold uppercase tracking-widest rounded-full">' +
       escapeHtml(event.tag) +
