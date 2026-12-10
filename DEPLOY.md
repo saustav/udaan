@@ -10,7 +10,6 @@ How to edit the site itself: see [README.md](README.md).
 - [Publishing a change](#publishing-a-change)
 - [What the deploy does, step by step](#what-the-deploy-does-step-by-step)
 - [When the deploy fails](#when-the-deploy-fails)
-- [The GitHub Pages copy](#the-github-pages-copy)
 - [Secrets](#secrets)
 - [Undoing a change (roll back)](#undoing-a-change-roll-back)
 
@@ -26,7 +25,6 @@ Notes:
 
 - Only one deploy runs at a time. If you merge several pull requests quickly, the deploys wait for each other. A waiting deploy can be replaced by a newer one; GitHub then shows the older one as "cancelled". That is normal: the newest deploy publishes everything on `main`.
 - You can also start a deploy by hand: **Actions** → **Deploy to cPanel** → **Run workflow** → branch `main` → **Run workflow**. It publishes the newest `main`. Leave **Use workflow from** on `main`: another branch would publish that branch to the live site.
-- A second job, "Deploy to GitHub Pages", also runs on every merge. It does not touch udaan.org.np. See [The GitHub Pages copy](#the-github-pages-copy).
 
 ## What the deploy does, step by step
 
@@ -74,30 +72,6 @@ What to do, by failed step:
 
 Do not fix the live site by editing files in cPanel File Manager. GitHub does not know about those edits: the next deploy may overwrite them, or leave a stale file in place without anyone noticing.
 
-## The GitHub Pages copy
-
-A second job, **"Deploy to GitHub Pages"** (`.github/workflows/deploy-pages.yml`), runs on every merge to `main`.
-It publishes a second copy of the repository on GitHub's free hosting. The address is shown under **Settings → Pages**.
-
-This copy is not the real website:
-
-- It is the whole repository, including build files.
-- It is not pre-rendered and has no cache busting.
-- It builds its own `css/tailwind.css` with `npm run build:css`.
-- The contact form and the "Become a Member" links do not work there.
-
-Its steps: checkout with history, write the page dates (this also rewrites `sitemap.xml`, as in the cPanel job), set up Node 20, `npm ci && npm run build:css`, then upload and publish.
-
-**The "No artifacts" glitch.** Now and then the last step, "Deploy to GitHub Pages", fails with one of these errors:
-
-```text
-Error: No artifacts named "github-pages" were found for this workflow run.
-Error: Multiple artifacts named "github-pages" were unexpectedly found for this workflow run.
-```
-
-This is a timing problem on GitHub's side. It does not affect udaan.org.np.
-**Fix:** start a fresh run: Actions → **Deploy to GitHub Pages** → **Run workflow** → branch `main` → **Run workflow**. Do not use "Re-run failed jobs". The new run normally succeeds.
-
 ## Secrets
 
 The cPanel job logs in to the server with three secrets stored in GitHub under **Settings → Secrets and variables → Actions**:
@@ -112,8 +86,6 @@ A fourth secret, `CPANEL_FTP_REMOTE_DIR`, is also stored, but today's workflow d
 
 If the FTP password is changed in cPanel, update `CPANEL_FTP_PASSWORD` there too, or the next deploy fails at the upload step.
 Never paste a secret's value into a file, an issue, a pull request or a chat.
-
-The GitHub Pages job uses no secrets.
 
 ## Undoing a change (roll back)
 
