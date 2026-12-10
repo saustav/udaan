@@ -692,6 +692,22 @@ body.mobile-menu-open {
     right: max(0.75rem, env(safe-area-inset-right, 0px));
   }
 
+  /* Keep hero links and their focus rings clear of the slider controls: reserve the
+     controls' offset + height (3.875rem) + the 4px ring + a small gap */
+  [data-udaan-hero="home"] > .relative.z-10,
+  [data-udaan-hero="about"] > .relative.z-10,
+  [data-udaan-hero="contact"] > .relative.z-10,
+  [data-udaan-hero="events"] > .relative.z-10,
+  [data-udaan-hero="programs"] > .relative.z-10 {
+    padding-bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + 4.75rem);
+  }
+
+  /* DMD and article heroes have the controls at the top */
+  [data-udaan-hero="dmd"] > .relative.z-10,
+  [data-udaan-hero="detail"] > .relative.z-10 {
+    padding-top: 6rem;
+  }
+
   .udaan-hero__content .flex.flex-wrap.gap-4 > a,
   .udaan-hero__content .flex.flex-col.gap-4 > a {
     width: 100%;
