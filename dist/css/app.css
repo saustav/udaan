@@ -186,6 +186,14 @@ body {
 
 .stat-reveal {
   animation: statFade 600ms ease forwards;
+  container-type: inline-size;
+}
+
+/* Big stat numbers shrink with their column (17cqi = 17% of the column's
+   width) so the longest one, "Nationwide" (5.85em wide in Lexend Bold),
+   always fits. Wide columns keep the normal size. */
+.stat-reveal span.text-4xl {
+  font-size: min(2.25rem, 17cqi);
 }
 
 @keyframes statFade {
@@ -932,7 +940,7 @@ main[tabindex="-1"]:focus {
   }
 
   .stat-reveal span.text-4xl {
-    font-size: var(--text-2xl);
+    font-size: min(var(--text-2xl), 17cqi);
   }
 }
 
