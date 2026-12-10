@@ -103,6 +103,17 @@
     bottom: "udaan-hero--bottom",
   };
 
+  // How long before a slide is shown its photo starts downloading (ms)
+  var PRELOAD_LEAD = 3000;
+
+  // Material Symbols "pause" / "play_arrow" as inline SVG (not in the subset icon font)
+  var PAUSE_ICON =
+    '<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">' +
+    '<path d="M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z"/></svg>';
+  var PLAY_ICON =
+    '<svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">' +
+    '<path d="M320-200v-560l440 280-440 280Z"/></svg>';
+
   function resolveSlides(slides, basePath) {
     var list = slides === "default" ? DEFAULT_SLIDES : slides;
     return list.map(function (slide) {
@@ -151,14 +162,33 @@
     }
   }
 
+  function setImageSource(img, src, srcset) {
+    if (srcset) {
+      img.srcset = srcset;
+      img.sizes = "100vw";
+    }
+    img.src = src;
+  }
+
+  // Start downloading a slide's photo (no-op once it has started)
+  function loadSlide(slideEl) {
+    var img = slideEl && slideEl.querySelector("img[data-src]");
+    if (!img) return;
+    setImageSource(img, img.getAttribute("data-src"), img.getAttribute("data-srcset"));
+    img.removeAttribute("data-src");
+    img.removeAttribute("data-srcset");
+  }
+
   function buildMedia(slides, existingImg) {
     var media = document.createElement("div");
     media.className = "udaan-hero__media";
 
     slides.forEach(function (slide, index) {
       var item = document.createElement("div");
-      item.className = "udaan-hero__slide" + (index === 0 ? " is-active" : "");
+      item.className = "udaan-hero__slide" + (index === 0 ? " is-active" : index === 1 ? " is-next" : "");
       item.setAttribute("data-slide-index", String(index));
+      // Hidden slides are not read out by screen readers
+      if (index > 0) item.setAttribute("aria-hidden", "true");
 
       // Reuse the hero <img> already in the HTML for the first slide, so the
       // browser keeps the image it has already painted (faster LCP).
@@ -170,14 +200,15 @@
       }
 
       var img = document.createElement("img");
-      if (slide.srcset) {
-        img.srcset = slide.srcset;
-        img.sizes = "100vw";
+      if (index === 0) {
+        setImageSource(img, slide.src, slide.srcset);
+        img.fetchPriority = "high";
+      } else {
+        // Later slides are downloaded only shortly before they are shown (loadSlide)
+        img.setAttribute("data-src", slide.src);
+        if (slide.srcset) img.setAttribute("data-srcset", slide.srcset);
       }
-      img.src = slide.src;
       img.alt = slide.alt;
-      img.loading = index === 0 ? "eager" : "lazy";
-      if (index === 0) img.fetchPriority = "high";
       img.decoding = "async";
       // Same intrinsic size as the first hero image (all slides fill the same box)
       img.width = (existingImg && existingImg.getAttribute("width")) || 1280;
@@ -203,6 +234,11 @@
     controls.setAttribute("role", "group");
     controls.setAttribute("aria-label", "Hero image slider");
 
+    // Pause / play the automatic rotation (WCAG 2.2.2); label and icon set by setPaused()
+    var pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "udaan-hero__nav-btn udaan-hero__pause";
+
     var prev = document.createElement("button");
     prev.type = "button";
     prev.className = "udaan-hero__nav-btn";
@@ -211,15 +247,13 @@
 
     var dots = document.createElement("div");
     dots.className = "udaan-hero__dots";
-    dots.setAttribute("role", "tablist");
 
     for (var i = 0; i < slideCount; i++) {
       var dot = document.createElement("button");
       dot.type = "button";
       dot.className = "udaan-hero__dot" + (i === 0 ? " is-active" : "");
-      dot.setAttribute("role", "tab");
       dot.setAttribute("aria-label", "Slide " + (i + 1) + " of " + slideCount);
-      dot.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      if (i === 0) dot.setAttribute("aria-current", "true");
       dot.setAttribute("data-slide-to", String(i));
       dots.appendChild(dot);
     }
@@ -230,11 +264,12 @@
     next.setAttribute("aria-label", "Next slide");
     next.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>';
 
+    controls.appendChild(pause);
     controls.appendChild(prev);
     controls.appendChild(dots);
     controls.appendChild(next);
 
-    return { controls: controls, prev: prev, next: next, dots: dots };
+    return { controls: controls, pause: pause, prev: prev, next: next, dots: dots };
   }
 
   function initSlider(section, slides, interval) {
@@ -251,18 +286,56 @@
 
     var index = 0;
     var timer = null;
-    var reducedMotion = prefersReducedMotion();
+    var preloadTimer = null;
+    // Rotation runs only while not paused by the visitor and not hovered or focused.
+    // With "reduce motion" set, the slideshow starts paused (Play still works).
+    var paused = false;
+    var hovered = false;
+    var focused = false;
+
+    function setPaused(value) {
+      paused = value;
+      ui.pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      ui.pause.innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
+    }
+
+    function wrap(i) {
+      return (i + slideEls.length) % slideEls.length;
+    }
 
     function setSlide(nextIndex) {
-      index = (nextIndex + slideEls.length) % slideEls.length;
-
-      slideEls.forEach(function (el, i) {
-        el.classList.toggle("is-active", i === index);
-      });
+      index = wrap(nextIndex);
+      loadSlide(slideEls[index]);
+      loadSlide(slideEls[wrap(index + 1)]);
 
       ui.dots.querySelectorAll(".udaan-hero__dot").forEach(function (dot, i) {
         dot.classList.toggle("is-active", i === index);
-        dot.setAttribute("aria-selected", i === index ? "true" : "false");
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+
+      // Keep the current photo on screen until the new one has downloaded
+      var shown = index;
+      var img = slideEls[shown].querySelector("img");
+      if (img && !img.complete) {
+        var show = function () {
+          img.removeEventListener("load", show);
+          img.removeEventListener("error", show);
+          if (index === shown) showSlide(shown);
+        };
+        img.addEventListener("load", show);
+        img.addEventListener("error", show);
+      } else {
+        showSlide(shown);
+      }
+    }
+
+    function showSlide(shown) {
+      slideEls.forEach(function (el, i) {
+        el.classList.toggle("is-active", i === shown);
+        el.classList.toggle("is-next", i !== shown && i === wrap(shown + 1));
+        if (i === shown) el.removeAttribute("aria-hidden");
+        else el.setAttribute("aria-hidden", "true");
       });
     }
 
@@ -274,10 +347,23 @@
       setSlide(index - 1);
     }
 
+    // (Re)start the timer if rotation is allowed right now, otherwise stop it
     function startAutoplay() {
-      if (reducedMotion || slideEls.length <= 1) return;
       stopAutoplay();
-      timer = window.setInterval(nextSlide, interval);
+      if (paused || hovered || focused) return;
+      timer = window.setInterval(function () {
+        // Photo still downloading (slow connection): keep this slide, try next time
+        var img = slideEls[wrap(index + 1)].querySelector("img");
+        if (img && (img.hasAttribute("data-src") || !img.complete)) {
+          loadSlide(slideEls[wrap(index + 1)]);
+          return;
+        }
+        nextSlide();
+      }, interval);
+      // Download the coming slide a few seconds before it is shown
+      preloadTimer = window.setTimeout(function () {
+        loadSlide(slideEls[wrap(index + 1)]);
+      }, Math.max(0, interval - PRELOAD_LEAD));
     }
 
     function stopAutoplay() {
@@ -285,7 +371,18 @@
         window.clearInterval(timer);
         timer = null;
       }
+      if (preloadTimer) {
+        window.clearTimeout(preloadTimer);
+        preloadTimer = null;
+      }
     }
+
+    ui.pause.addEventListener("click", function () {
+      setPaused(!paused);
+      // Play starts rotating at once, even with the pointer or focus on the button
+      if (!paused) hovered = focused = false;
+      startAutoplay();
+    });
 
     ui.next.addEventListener("click", function () {
       nextSlide();
@@ -304,13 +401,32 @@
       startAutoplay();
     });
 
-    section.addEventListener("mouseenter", stopAutoplay);
-    section.addEventListener("mouseleave", startAutoplay);
-    section.addEventListener("focusin", stopAutoplay);
+    // About to use the controls (arrows or any dot): fetch all slide photos
+    function loadAll() {
+      slideEls.forEach(loadSlide);
+    }
+    ui.controls.addEventListener("pointerenter", loadAll);
+    ui.controls.addEventListener("focusin", loadAll);
+
+    section.addEventListener("mouseenter", function () {
+      hovered = true;
+      stopAutoplay();
+    });
+    section.addEventListener("mouseleave", function () {
+      hovered = false;
+      startAutoplay();
+    });
+    section.addEventListener("focusin", function () {
+      focused = true;
+      stopAutoplay();
+    });
     section.addEventListener("focusout", function (event) {
-      if (!section.contains(event.relatedTarget)) startAutoplay();
+      if (section.contains(event.relatedTarget)) return;
+      focused = false;
+      startAutoplay();
     });
 
+    setPaused(prefersReducedMotion());
     startAutoplay();
   }
 
