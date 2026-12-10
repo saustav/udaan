@@ -143,7 +143,7 @@
       ? "mobile-nav-link py-3 px-4 rounded-xl text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       : "hidden lg:inline-flex items-center whitespace-nowrap text-sm font-semibold text-primary border border-primary/30 hover:bg-primary/5 px-4 py-2 rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
     var joinClass = forMobile
-      ? "mt-2 text-center bg-cta hover:bg-primary-container text-on-primary px-5 py-3 rounded-full font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      ? "mobile-nav-cta mt-2 text-center bg-cta hover:bg-primary-container text-on-primary px-5 py-3 rounded-full font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       : "hidden lg:inline-flex items-center whitespace-nowrap text-sm font-semibold bg-cta hover:bg-primary-container text-on-primary px-4 py-2 rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cta";
 
     return (
@@ -186,9 +186,11 @@
       '<span class="material-symbols-outlined text-2xl" id="menu-icon-open" aria-hidden="true">menu</span>' +
       "</button></div></div>" +
       '<div id="mobile-menu" class="hidden lg:hidden mt-2 bg-surface-bright/95 backdrop-blur-md rounded-2xl border border-outline-variant/60 shadow-nav overflow-hidden">' +
-      '<div class="flex flex-col p-4">' +
+      '<div class="mobile-menu-inner flex flex-col px-4 py-3">' +
+      '<div class="mobile-menu-links flex flex-col">' +
       mobileLinks +
-      '<div class="mt-4 flex flex-col">' +
+      "</div>" +
+      '<div class="mobile-menu-actions mt-2 flex flex-col">' +
       renderMemberActions(true) +
       "</div>" +
       "</div></div></nav>";
@@ -202,12 +204,21 @@
 
     menu.classList.toggle("hidden", !open);
     btn.setAttribute("aria-expanded", String(open));
+    updateMobileMenuScrollHint(menu);
     document.body.classList.toggle("mobile-menu-open", open);
 
     var memberBar = document.getElementById("mobile-member-bar");
     if (memberBar) {
       memberBar.classList.toggle("mobile-member-bar--hidden", open);
     }
+  }
+
+  // Mark the open phone menu when its link list is taller than the box and scrolls
+  function updateMobileMenuScrollHint(menu) {
+    var links = menu.querySelector(".mobile-menu-links");
+    if (!links) return;
+    var scrolls = !menu.classList.contains("hidden") && links.scrollHeight > links.clientHeight + 1;
+    menu.classList.toggle("mobile-menu--scrolls", scrolls);
   }
 
   function renderMobileMemberBar(activePage) {
@@ -257,6 +268,8 @@
     window.addEventListener("resize", function () {
       if (window.matchMedia("(min-width: 1024px)").matches) {
         setMobileMenuOpen(container, false);
+      } else {
+        updateMobileMenuScrollHint(menu);
       }
     });
   }
