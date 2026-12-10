@@ -22,6 +22,8 @@ RewriteRule ^ https://udaan.org.np%{REQUEST_URI} [R=301,L]
 #    .well-known stays reachable for SSL certificate checks.
 RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
 RewriteRule ^(package(-lock)?\.json|tailwind\.config\.js|css/tailwind-src\.css)$ - [R=404,L]
+#    Parts that css/app.css and js/core.js are built from (pages load only those).
+RewriteRule ^(css/(tailwind|site)\.css|js/(site-config|social|nav|footer)\.js)$ - [R=404,L]
 RewriteRule \.(md|sh|py|yml|yaml|lock)$ - [R=404,L]
 </IfModule>
 

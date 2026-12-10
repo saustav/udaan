@@ -61,7 +61,7 @@
         description:
           "UDAAN bid farewell to outgoing Film Development Board Chairman Dinesh DC and presented a plaque of appreciation for the support that helped pave the way for UDAAN's formation.",
         descriptionShort:
-          "Plaque of appreciation for outgoing FDB Chairman Dinesh DC (2081–2083), a founding supporter of UDAAN.",
+          "Plaque of appreciation for outgoing FDB Chairman Dinesh DC (2081–2083 BS / 2024–2026), a founding supporter of UDAAN.",
         href: "news/farewell-dinesh-dc-film-development-board.html",
         image: "assets/news/dinesh-dc-farewell-udaan-640.webp",
         badge: "Recognition · Completed",
@@ -126,7 +126,7 @@
         title: "FDB 10-Day Drone Training",
         titleFull: "FDB 10-Day Drone Training 2026",
         date: "2026-04-06",
-        dateLabel: "Sunday, 6 April 2026",
+        dateLabel: "Monday, 6 April 2026",
         dateShort: { day: "6", month: "Apr", year: "2026" },
         dateGrid: "6 April 2026",
         location: "Film Development Board, Kathmandu",
@@ -156,18 +156,16 @@
         dateGrid: "20 January 2026",
         location: "Film Development Board of Nepal, Chabahil",
         description:
-          "UDAAN hosts a high-level national dialogue bringing together government, regulators, law enforcement, aviation, and the private sector to build a safe, innovative, and sustainable drone ecosystem.",
+          "UDAAN hosted a high-level national dialogue bringing together government, regulators, law enforcement, aviation, and the private sector to build a safe, innovative, and sustainable drone ecosystem.",
         descriptionShort:
           "National dialogue on regulatory frameworks, airspace security, and the future of drones in commerce, cinema, and emergency services.",
         href: "events/nepal-drone-seminar-2026.html",
         image:
           "assets/events/nepal-drone-seminar-2026.webp",
-        badge: "Panel Discussion",
-        tag: "Seminar",
-        tagStyle: "secondary",
+        badge: "Panel Discussion · Completed",
+        tag: "Completed",
+        tagStyle: "green",
         status: "completed",
-        registerUrl: "https://forms.gle/gA5v6WEN4GgPqzn78",
-        registrationTime: "Registration from 10:00 AM",
         cta: "Event Details",
         accent: "secondary",
         category: "advocacy",
@@ -245,7 +243,7 @@
       actionsHtml +=
         '<a class="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-full font-bold text-sm hover:bg-primary-container transition-all" href="' +
         escapeHtml(event.registerUrl) +
-        '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span></a>';
+        '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in a new tab)</span></a>';
     }
     actionsHtml +=
       '<a class="inline-flex items-center gap-2 text-secondary font-bold text-sm hover:underline" href="' +
@@ -348,7 +346,7 @@
       (event.registerUrl && event.status !== "completed"
         ? '<a class="btn-primary inline-flex items-center gap-2" href="' +
           escapeHtml(event.registerUrl) +
-          '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>'
+          '" rel="noopener noreferrer" target="_blank">Register Now <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in a new tab)</span></a>'
         : "") +
       '<a class="btn-secondary inline-flex items-center gap-2" href="' +
       escapeHtml(event.href) +

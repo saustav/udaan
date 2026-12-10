@@ -72,7 +72,7 @@
       var originalLabel = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML =
-        '<span class="material-symbols-outlined text-xl animate-spin">progress_activity</span> Sending…';
+        '<span class="material-symbols-outlined text-xl animate-spin" aria-hidden="true">progress_activity</span> Sending…';
 
       fetch(endpoint, {
         method: "POST",

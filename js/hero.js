@@ -207,7 +207,7 @@
     prev.type = "button";
     prev.className = "udaan-hero__nav-btn";
     prev.setAttribute("aria-label", "Previous slide");
-    prev.innerHTML = '<span class="material-symbols-outlined">chevron_left</span>';
+    prev.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>';
 
     var dots = document.createElement("div");
     dots.className = "udaan-hero__dots";
@@ -228,7 +228,7 @@
     next.type = "button";
     next.className = "udaan-hero__nav-btn";
     next.setAttribute("aria-label", "Next slide");
-    next.innerHTML = '<span class="material-symbols-outlined">chevron_right</span>';
+    next.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>';
 
     controls.appendChild(prev);
     controls.appendChild(dots);

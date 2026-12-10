@@ -11,10 +11,15 @@
           label: "DMD — Disaster Mitigating Drone",
           href: "programs/dmd.html",
         },
+        {
+          label: "Rasuwa–Nuwakot Disaster Response",
+          href: "news/flood-response-drone-pilots-2083.html",
+        },
       ],
     },
     { id: "events", label: "Events", href: "events.html" },
     { id: "news", label: "News", href: "news/" },
+    { id: "contact", label: "Contact", href: "contact.html" },
   ];
 
   var MEMBER_JOIN_URL = "/join/";
@@ -75,7 +80,7 @@
       (isActive ? ' aria-current="page"' : "") +
       ">" +
       link.label +
-      '<span class="material-symbols-outlined text-base leading-none transition-transform duration-200 motion-reduce:transition-none group-hover:rotate-180">expand_more</span>' +
+      '<span class="material-symbols-outlined text-base leading-none transition-transform duration-200 motion-reduce:transition-none group-hover:rotate-180" aria-hidden="true">expand_more</span>' +
       "</a>" +
       '<div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50 motion-reduce:transition-none">' +
       '<div class="bg-surface-bright rounded-xl shadow-card-hover border border-outline-variant py-2 min-w-[260px] overflow-hidden">' +
@@ -178,7 +183,7 @@
       renderMemberActions(false) +
       '<button type="button" id="mobile-menu-btn" class="lg:hidden flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-xl text-on-surface hover:bg-surface-container transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-expanded="false" aria-controls="mobile-menu">' +
       '<span class="sr-only">Toggle menu</span>' +
-      '<span class="material-symbols-outlined text-2xl" id="menu-icon-open">menu</span>' +
+      '<span class="material-symbols-outlined text-2xl" id="menu-icon-open" aria-hidden="true">menu</span>' +
       "</button></div></div>" +
       '<div id="mobile-menu" class="hidden lg:hidden mt-2 bg-surface-bright/95 backdrop-blur-md rounded-2xl border border-outline-variant/60 shadow-nav overflow-hidden">' +
       '<div class="flex flex-col p-4">' +
@@ -267,13 +272,13 @@
     renderMobileMemberBar(activePage);
 
     container.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var link = e.target.closest('a[href$="index.html"]');
       if (!link) return;
-      var path = window.location.pathname.split("/").pop() || "index.html";
-      if (path === "index.html" || path === "") {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      var norm = function (p) { return p.replace(/index\.html$/, ""); };
+      if (norm(new URL(link.href, window.location.href).pathname) !== norm(window.location.pathname)) return;
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 })();
