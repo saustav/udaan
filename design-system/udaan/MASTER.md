@@ -1,14 +1,16 @@
 # Design System Master File
 
-> **LOGIC:** When building a specific page, first check `design-system/pages/[page-name].md`.
-> If that file exists, its rules **override** this Master file.
-> If not, strictly follow the rules below.
+> **Start with [README.md](../../README.md).** It explains how the site is built, how to add news and events, and which files must not be edited by hand. Publishing is in [DEPLOY.md](../../DEPLOY.md).
+>
+> This file lists the design rules. It was corrected on 2026-12-10 to match the live site. The real values live in `tailwind.config.js` and `css/site.css`; if this file and those disagree, those files win.
+> There are no per-page files (`design-system/pages/` does not exist): follow the rules below on every page.
 
 ---
 
 **Project:** UDAAN
 **Generated:** 2026-06-02 21:19:56
-**Category:** Consulting Firm
+**Updated:** 2026-12-10 (corrected to match the live site)
+**Category:** Non-profit association (Nepal drone association)
 
 ---
 
@@ -16,15 +18,22 @@
 
 ### Color Palette
 
-| Role | Hex | CSS Variable |
-|------|-----|--------------|
-| Primary | `#1E3A8A` | `--color-primary` |
-| Secondary | `#1E40AF` | `--color-secondary` |
-| CTA/Accent | `#B45309` | `--color-cta` |
-| Background | `#F8FAFC` | `--color-background` |
-| Text | `#0F172A` | `--color-text` |
+| Role | Hex | Tailwind name |
+|------|-----|---------------|
+| Primary (navy) | `#142C8D` | `primary` |
+| Primary dark | `#0F2461` | `primary-dark` |
+| Secondary | `#1E40AF` | `secondary` |
+| CTA (red) | `#E22830` | `cta`, `primary-container` |
+| Accent (amber, small labels only) | `#B45309` | `accent` |
+| Background | `#F8FAFC` | `background`, `surface` |
+| Text | `#0F172A` | `on-surface` |
+| Muted text | `#475569` | `on-surface-variant` |
+| Borders | `#E2E8F0` | `outline-variant` |
+| Form field borders and placeholders | `#64748B` | `.contact-field` in `css/site.css` |
 
-**Color Notes:** Authority navy + trust gold
+The colours are Tailwind names from `tailwind.config.js` (use them as classes, such as `bg-primary` or `text-on-surface-variant`). There are no `--color-*` CSS variables.
+
+**Color Notes:** Navy and red, the colours of the UDAAN logo. Amber is used only for small uppercase section labels, a few icon tints and one stat box on the About page. It is never used for buttons.
 
 ### Typography
 
@@ -33,31 +42,23 @@
 - **Mood:** corporate, trustworthy, accessible, readable, professional, clean
 - **Google Fonts:** [Lexend + Source Sans 3](https://fonts.google.com/share?selection.family=Lexend:wght@300;400;500;600;700|Source+Sans+3:wght@300;400;500;600;700)
 
-**CSS Import:**
-```css
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
-```
+**Loading:** each page loads the fonts with a `<link>` in its `<head>` (not a CSS `@import`). `css/site.css` defines Arial-based fallback fonts sized to match, so text does not jump when the web fonts arrive. Badges (`.badge-trust`) set their own font and have their own Arial fallback for capital letters, so a font class added to a badge has no effect. These fallbacks do nothing on Android, which has no Arial.
 
-### Spacing Variables
+**Type scale:** six sizes only (see `tailwind.config.js`): 12, 14, 16, 20, 24 and 36 px.
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--space-xs` | `4px` / `0.25rem` | Tight gaps |
-| `--space-sm` | `8px` / `0.5rem` | Icon gaps, inline spacing |
-| `--space-md` | `16px` / `1rem` | Standard padding |
-| `--space-lg` | `24px` / `1.5rem` | Section padding |
-| `--space-xl` | `32px` / `2rem` | Large gaps |
-| `--space-2xl` | `48px` / `3rem` | Section margins |
-| `--space-3xl` | `64px` / `4rem` | Hero padding |
+### Spacing
 
-### Shadow Depths
+There are no spacing variables. Use Tailwind spacing classes (for example `p-6`, `gap-6`, `py-20 md:py-28` for sections). Page width and side margins come from `.site-container` and `.site-gutter` in `css/site.css`.
 
-| Level | Value | Usage |
-|-------|-------|-------|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` | Subtle lift |
-| `--shadow-md` | `0 4px 6px rgba(0,0,0,0.1)` | Cards, buttons |
-| `--shadow-lg` | `0 10px 15px rgba(0,0,0,0.1)` | Modals, dropdowns |
-| `--shadow-xl` | `0 20px 25px rgba(0,0,0,0.15)` | Hero images, featured cards |
+### Shadows
+
+There are no shadow variables. Use the Tailwind shadows from `tailwind.config.js`:
+
+| Class | Usage |
+|-------|-------|
+| `shadow-card` | Cards at rest |
+| `shadow-card-hover` | Cards that are links, on hover |
+| `shadow-nav` | The fixed header |
 
 ---
 
@@ -65,89 +66,69 @@
 
 ### Buttons
 
+Buttons are pill-shaped (`border-radius: 9999px`, Tailwind `rounded-full`). These are the rules in `css/site.css`:
+
 ```css
-/* Primary Button */
+/* Primary button: red pill */
 .btn-primary {
-  background: #B45309;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
+  background: #E22830;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
   font-weight: 600;
-  transition: all 200ms ease;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  background: #C41E26;
+  box-shadow: 0 4px 12px rgba(226, 40, 48, 0.25);
 }
 
-/* Secondary Button */
+/* Secondary button: for dark (navy or photo) backgrounds */
 .btn-secondary {
   background: transparent;
-  color: #1E3A8A;
-  border: 2px solid #1E3A8A;
-  padding: 12px 24px;
-  border-radius: 8px;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
   font-weight: 600;
-  transition: all 200ms ease;
+  transition: background-color 200ms ease, border-color 200ms ease;
   cursor: pointer;
 }
 ```
+
+On the navy call-to-action bands at the end of pages, the main button is a white pill (`bg-white text-primary rounded-full`) and the second one uses `.btn-outline-on-primary`.
 
 ### Cards
 
-```css
-.card {
-  background: #F8FAFC;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: var(--shadow-md);
-  transition: all 200ms ease;
-  cursor: pointer;
-}
+There is no `.card` class. Cards use Tailwind classes:
 
-.card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
-}
+```html
+<div class="bg-surface-bright rounded-2xl p-6 border border-outline-variant shadow-card">...</div>
 ```
+
+`rounded-2xl` is 20px in this site's config. Cards do not move on hover. Only a card that is itself a link (`<a>`) gets the hover shadow and the pointer cursor (`.card-interactive`, or `hover:shadow-card-hover cursor-pointer`).
+
+Card photos use the small `-640` file, plus `srcset` and `sizes` when more sizes exist (`imageSrcset` in `js/news.js` and `js/events.js`).
 
 ### Inputs
 
-```css
-.input {
-  padding: 12px 16px;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  font-size: 16px;
-  transition: border-color 200ms ease;
-}
+Form fields (see `contact.html`) use Tailwind classes plus `.contact-field` from `css/site.css`:
 
-.input:focus {
-  border-color: #1E3A8A;
-  outline: none;
-  box-shadow: 0 0 0 3px #1E3A8A20;
-}
+```html
+<input class="w-full bg-surface border contact-field focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 ..."/>
 ```
+
+- 12px by 16px padding and a 16px radius (`rounded-xl` in this site's config).
+- Border and placeholder text `#64748B` (4.76:1 on white, 4.55:1 on the field background).
+- On focus: a navy (`#142C8D`) border, ring and outline.
+- On error: a red `#B91C1C` border and a `.contact-field-error` message under the field.
+- The form starts with "Fields marked * are required.", and the phone field has a help text under it.
 
 ### Modals
 
-```css
-.modal-overlay {
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-}
-
-.modal {
-  background: white;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: var(--shadow-xl);
-  max-width: 500px;
-  width: 90%;
-}
-```
+The site has no modals today. If one is ever needed, use the colours, radii and shadows above.
 
 ---
 
@@ -155,19 +136,20 @@
 
 **Style:** Trust & Authority
 
-**Keywords:** Certificates/badges displayed, expert credentials, case studies with metrics, before/after comparisons, industry recognition, security badges
+**Keywords:** Certificates/badges displayed, expert credentials, case studies with metrics, industry recognition
 
-**Best For:** Healthcare/medical landing pages, financial services, enterprise software, premium/luxury products, legal services
+**Best For:** UDAAN's public pages (association, training, events, news)
 
-**Key Effects:** Badge hover effects, metric pulse animations, certificate carousel, smooth stat reveal
+**Key Effects:** Photo slideshow hero, smooth stat reveal (`.stat-reveal`), hover shadow on cards that are links
 
 ### Page Pattern
 
-**Pattern Name:** Hero + Testimonials + CTA
+**Pattern Name:** Photo hero + content sections + navy CTA band
 
-- **Conversion Strategy:** Social proof before CTA. Use 3-5 testimonials. Include photo + name + role. CTA after social proof.
-- **CTA Placement:** Hero (sticky) + Post-testimonials
-- **Section Order:** 1. Hero, 2. Problem statement, 3. Solution overview, 4. Testimonials carousel, 5. CTA
+- **Hero:** a full-width photo slideshow (`js/hero.js`, set up with `data-udaan-hero` on the section) under a dark navy overlay, with white text, small badges and pill buttons. Highlighted words in the heading use red (`text-primary-container`). Its control bar has Pause/Play, previous, next and dot buttons. Any new slideshow must have a pause control. Later slides load only shortly before they show, and with "reduce motion" turned on the slideshow starts paused.
+- **Social proof:** recognition and partner stories that link to the full news article. The site does not use personal testimonials or quotes.
+- **CTA Placement:** "Become a Member" in the fixed header (and a fixed bar on phones), plus a navy CTA band at the end of most pages.
+- **Home page order:** 1. Hero, 2. Problem statement, 3. Why join UDAAN, 4. Recognition and partnerships, 5. Membership tiers, 6. Core focus areas, 7. Major initiatives, 8. Recent events and latest news, 9. CTA band.
 
 ---
 
@@ -179,12 +161,12 @@
 
 ### Additional Forbidden Patterns
 
-- ❌ **Emojis as icons** — Use SVG icons (Heroicons, Lucide, Simple Icons)
-- ❌ **Missing cursor:pointer** — All clickable elements must have cursor:pointer
+- ❌ **Emojis as icons** — Use the Material Symbols Outlined icon font (`<span class="material-symbols-outlined" aria-hidden="true">icon_name</span>`). Social-media brand icons and the hero's Pause/Play icons (Material Symbols shapes) are inline SVGs.
+- ❌ **Missing cursor:pointer** — All clickable elements must have cursor:pointer, and elements that are not clickable must not have it
 - ❌ **Layout-shifting hovers** — Avoid scale transforms that shift layout
 - ❌ **Low contrast text** — Maintain 4.5:1 minimum contrast ratio
 - ❌ **Instant state changes** — Always use transitions (150-300ms)
-- ❌ **Invisible focus states** — Focus states must be visible for a11y
+- ❌ **Invisible focus states** — Focus states must be visible for a11y. Every page has a "Skip to main content" link (added by `js/nav.js`): a navy `#142C8D` box with white text and rounded corners, at the top left, shown only when it has keyboard focus.
 
 ---
 
@@ -192,13 +174,27 @@
 
 Before delivering any UI code, verify:
 
-- [ ] No emojis used as icons (use SVG instead)
-- [ ] All icons from consistent icon set (Heroicons/Lucide)
+- [ ] No emojis used as icons (use Material Symbols instead)
+- [ ] All icons from consistent icon set (Material Symbols Outlined; inline SVG for social brands and the hero Pause/Play)
 - [ ] `cursor-pointer` on all clickable elements
 - [ ] Hover states with smooth transitions (150-300ms)
 - [ ] Light mode: text contrast 4.5:1 minimum
-- [ ] Focus states visible for keyboard navigation
+- [ ] Focus states visible for keyboard navigation; "Skip to main content" still works (one `<main>` per page)
+- [ ] Printing: new fixed bars and on-screen controls are hidden in the `@media print` block at the end of `css/site.css`
 - [ ] `prefers-reduced-motion` respected
 - [ ] Responsive: 375px, 768px, 1024px, 1440px
 - [ ] No content hidden behind fixed navbars
 - [ ] No horizontal scroll on mobile
+
+---
+
+## Print
+
+Printed pages and PDFs use black text on white, with no menu bar, member bar, slider controls, share buttons or form. The rules are the `@media print` block at the end of `css/site.css`.
+
+---
+
+## UDAAN Content Rules
+
+- **Real photos only for UDAAN activities.** Do not put stock pictures next to a UDAAN event, article or activity.
+- **Event lifecycle.** An event starts as upcoming, with its registration link. After it has taken place, mark it completed (green "Completed" label) and remove every registration link and registration time. How to do this in `js/events.js` is in [README.md](../../README.md#add-an-event).
