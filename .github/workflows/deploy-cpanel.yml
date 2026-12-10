@@ -40,7 +40,12 @@ jobs:
       - name: Pre-render JavaScript content into the HTML (for crawlers and AI)
         run: |
           pip install --quiet playwright==1.65.3  # Chromium 159 (build 1255); update on purpose
-          python -m playwright install --with-deps chromium
+          # Installing system packages fails on some new runner images; the
+          # runner already has the libraries Chromium needs, so fall back.
+          if ! python -m playwright install --with-deps chromium; then
+            echo "::warning title=Pre-render::Could not install system packages; using the runner's own libraries"
+            python -m playwright install chromium
+          fi
           python3 scripts/prerender.py
 
       - name: Add cache-busting version to CSS/JS links
