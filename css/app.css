@@ -269,7 +269,8 @@ body {
   min-height: calc(100vh - 7rem);
 }
 
-[data-udaan-hero="home"] .udaan-hero__content.site-gutter > * {
+[data-udaan-hero="home"] .udaan-hero__content.site-gutter > *,
+[data-udaan-hero="home"] > .relative.z-10.site-gutter > * {
   justify-self: start;
 }
 
@@ -359,6 +360,14 @@ body {
 
 .udaan-hero__slide.is-active {
   opacity: 1;
+}
+
+/* Paint the shown photo and the next one in their own layer, so the fade does
+   not repaint them (Chrome then stops counting later slides as a late LCP).
+   Only two layers, not one per slide, to save graphics memory on phones. */
+.udaan-hero__slide.is-active,
+.udaan-hero__slide.is-next {
+  will-change: opacity;
 }
 
 [data-udaan-hero] > .absolute.inset-0 img,
@@ -829,15 +838,23 @@ main[tabindex="-1"]:focus {
 }
 
 @media (max-width: 767px) {
-  .udaan-hero--size-full {
+  /* Same heights before and after hero.js runs (no layout shift) */
+  .udaan-hero--size-full,
+  [data-udaan-hero="home"] {
     min-height: min(88dvh, 680px);
   }
 
-  .udaan-hero--size-page {
+  .udaan-hero--size-page,
+  [data-udaan-hero="about"],
+  [data-udaan-hero="contact"],
+  [data-udaan-hero="events"],
+  [data-udaan-hero="programs"] {
     min-height: min(72dvh, 520px);
   }
 
-  .udaan-hero--size-compact {
+  .udaan-hero--size-compact,
+  [data-udaan-hero="dmd"],
+  [data-udaan-hero="detail"] {
     min-height: min(62dvh, 440px);
   }
 
@@ -846,9 +863,11 @@ main[tabindex="-1"]:focus {
     padding-bottom: 4.5rem;
   }
 
+  /* Smaller gap so pause + prev + 5 dots + next fit a 320px screen */
   .udaan-hero__controls {
     bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     right: max(0.75rem, env(safe-area-inset-right, 0px));
+    gap: 0.25rem;
   }
 
   /* Keep hero links and their focus rings clear of the slider controls: reserve the
@@ -868,7 +887,9 @@ main[tabindex="-1"]:focus {
   }
 
   .udaan-hero__content .flex.flex-wrap.gap-4 > a,
-  .udaan-hero__content .flex.flex-col.gap-4 > a {
+  .udaan-hero__content .flex.flex-col.gap-4 > a,
+  [data-udaan-hero] > .relative.z-10 .flex.flex-wrap.gap-4 > a,
+  [data-udaan-hero] > .relative.z-10 .flex.flex-col.gap-4 > a {
     width: 100%;
     justify-content: center;
     text-align: center;
