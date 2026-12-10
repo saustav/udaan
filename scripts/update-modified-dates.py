@@ -15,9 +15,10 @@ content reached main:
   inside <main> (or <body>), without <script>/<style> blocks, comments and
   Material Symbols icon names. Markup, attributes (aria-hidden, classes,
   src/srcset...) and whitespace do not count, so invisible fixes keep the date.
-- Pages whose lists are built by js/news.js or js/events.js (DATA_PAGES) also
-  move when the visible data text in those files changes: the string values of
-  DATA_FIELDS. Code and markup changes in those files do not count.
+- Pages whose lists are built by js/news.js, js/events.js or js/board.js
+  (DATA_PAGES) also move when the visible data text in those files changes:
+  the string values of DATA_FIELDS. Code and markup changes in those files do
+  not count, nor do photo paths.
 - The first commit that changed something gives the date: its commit time
   (%ct) as a date in Nepal time (UTC+5:45). For a pull request that is the
   merge (or squash/rebase) time; a commit pushed straight to main keeps the
@@ -50,13 +51,14 @@ DATA_PAGES = {
     "index.html": ["js/news.js", "js/events.js"],
     "news/index.html": ["js/news.js"],
     "events.html": ["js/events.js"],
+    "about.html": ["js/board.js"],
 }
-# Fields of the news/events entries whose text visitors see
+# Fields of the news/events/board entries whose text visitors see
 DATA_FIELDS = (
     "title", "titleFull", "date", "dateLabel", "dateDisplay", "dateGrid",
     "day", "month", "year", "description", "descriptionShort", "location",
     "badge", "tag", "cta", "scheduleNote", "registrationTime", "status",
-    "category", "hashtags", "linkLabel",
+    "category", "hashtags", "linkLabel", "name", "role", "roleNe",
 )
 DATA_RE = re.compile(
     r"\b(%s)\s*:\s*(\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*')" % "|".join(DATA_FIELDS)
