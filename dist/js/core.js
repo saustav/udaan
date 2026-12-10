@@ -728,7 +728,7 @@ window.UDAAN_SITE_CONFIG = {
       '<div class="site-container">' +
       '<div class="py-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 w-full">' +
       '<div class="text-center md:text-left">' +
-      '<p class="text-white/70 text-sm">© 2025–' + endYear + ' Nepal Unmanned Aircraft (Drone) Association — UDAAN. Regulated by Civil Aviation Authority of Nepal.</p>' +
+      '<p class="text-white/70 text-sm">© 2025–' + endYear + ' Nepal Unmanned Aircraft (Drone) Association — UDAAN. Reg. No. 207, District Administration Office, Kathmandu.</p>' +
       lastUpdatedLine(updated) +
       "</div>" +
       '<div class="flex gap-6">' +
