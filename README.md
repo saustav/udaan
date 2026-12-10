@@ -289,7 +289,7 @@ Do not run `npm run build:dist`: it deletes and rebuilds the whole folder, and a
 | Task | Tool |
 | --- | --- |
 | Preview the site | Python 3 |
-| `npm run build:css`, `npm run build:js` | Node.js 18 or newer (the GitHub Pages job uses 20). Run `npm ci` once, to install the Tailwind tool into `node_modules/`. |
+| `npm run build:css`, `npm run build:js` | Node.js 18 or newer. Run `npm ci` once, to install the Tailwind tool into `node_modules/`. |
 | `scripts/update-social-meta.py` | Python 3 with Pillow, in its own folder: `python3 -m venv ~/udaan-tools`, then `~/udaan-tools/bin/pip install pillow`. Run the script with `~/udaan-tools/bin/python`. |
 | Making WebP photos | `cwebp` (`brew install webp` on a Mac) |
 | Publishing | A GitHub account with access to this repository |
