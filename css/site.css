@@ -41,6 +41,32 @@
   line-gap-override: 0%;
 }
 
+/* Capital-letter labels (.badge-trust): Arial Bold capitals run wider than
+   Source Sans 3 capitals, and its digits narrower, so these labels get their
+   own letter and digit sizes; other characters use the stand-in above.
+   Otherwise a row of badges can wrap differently until the web font loads. */
+@font-face {
+  font-family: "Source Sans 3 Caps Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  unicode-range: U+0041-005A, U+0061-007A;
+  size-adjust: 86%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Source Sans 3 Caps Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 900;
+  unicode-range: U+0030-0039;
+  size-adjust: 95%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 :root {
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -175,6 +201,7 @@ body {
   background: rgba(20, 44, 141, 0.12);
   border: 1px solid rgba(20, 44, 141, 0.2);
   border-radius: 9999px;
+  font-family: "Source Sans 3", "Source Sans 3 Caps Fallback", "Source Sans 3 Fallback", system-ui, sans-serif;
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.05em;
