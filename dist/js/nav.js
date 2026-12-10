@@ -11,6 +11,10 @@
           label: "DMD — Disaster Mitigating Drone",
           href: "programs/dmd.html",
         },
+        {
+          label: "Rasuwa–Nuwakot Disaster Response",
+          href: "news/flood-response-drone-pilots-2083.html",
+        },
       ],
     },
     { id: "events", label: "Events", href: "events.html" },
