@@ -2,6 +2,21 @@
   var NEWS_DATA = {
     items: [
       {
+        id: "udaan-talks-drone-talk-series-1",
+        date: "2026-12-08",
+        dateDisplay: "8 December 2026",
+        category: "Events",
+        title: "UDAAN Talks – Drone Talk Series 1 Held in Kathmandu",
+        description:
+          "Winners of Nepal's first Drone Film Festival shared their aerial filmmaking journeys at the first UDAAN Talks, with sessions on drone insurance and flight safety.",
+        href: "news/udaan-talks-drone-talk-series-1.html",
+        linkLabel: "Read More",
+        // TODO: replace with event photo (temporary image from the Drone Film Festival 2026 article hero)
+        image: "assets/images/drone-himalayan-peaks.webp",
+        imageAlt: "Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu",
+        hashtags: "#UDAANTalks #DroneTalkSeries #DroneFilmFestival #AerialCinematography #FlySafeNepal",
+      },
+      {
         id: "udaan-meets-kmc-acting-mayor",
         date: "2026-11-06",
         dateDisplay: "6 November 2026",
@@ -79,7 +94,7 @@
       {
         id: "fdb-drone-training-2026-news",
         date: "2026-04-06",
-        dateDisplay: "April 6, 2026",
+        dateDisplay: "6 April 2026",
         category: "Technical Supervision",
         title: "FDB 10-Day Drone Training 2026",
         description:
@@ -94,7 +109,7 @@
       {
         id: "udaan-1st-anniversary-2026",
         date: "2026-04-05",
-        dateDisplay: "April 5, 2026",
+        dateDisplay: "5 April 2026",
         category: "1st Anniversary",
         title: "Celebrating 1 Year of UDAAN with the Team!",
         description:
@@ -156,11 +171,11 @@
       {
         id: "fpv-drone-training-2025",
         date: "2025-07-24",
-        dateDisplay: "July 24, 2025",
+        dateDisplay: "24 July 2025",
         category: "FPV Training",
         title: "FPV Drone Training by UDAAN – Successfully Completed!",
         description:
-          "The FPV Drone Basic Training Workshop on July 19, 2025 was a resounding success — from FPV systems to hands-on simulator practice with GarudX expert trainers.",
+          "The FPV Drone Basic Training Workshop on 19 July 2025 was a resounding success — from FPV systems to hands-on simulator practice with GarudX expert trainers.",
         href: "events/fpv-drone-training-2025.html",
         linkLabel: "Read More",
         image:
@@ -172,7 +187,7 @@
       {
         id: "south-asia-drone-forum-2025",
         date: "2025-04-10",
-        dateDisplay: "April 2025",
+        dateDisplay: "9–11 April 2025",
         category: "Regional Recognition",
         title: "UDAAN at South Asia Drone Forum 2025",
         description:

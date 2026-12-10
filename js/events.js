@@ -2,13 +2,38 @@
   var EVENTS_DATA = {
     events: [
       {
+        id: "udaan-talks-series-1",
+        title: "UDAAN Talks – Drone Talk Series 1",
+        titleFull: "UDAAN Talks – Drone Talk Series 1",
+        date: "2026-12-08",
+        dateLabel: "Tuesday, 8 December 2026",
+        dateShort: { day: "8", month: "Dec", year: "2026" },
+        dateGrid: "8 December 2026",
+        location: "Hotel Yellow Pagoda, Jamal, Kathmandu",
+        description:
+          "UDAAN held the first edition of its new talk series, where winners of Nepal's first Drone Film Festival 2026 shared their aerial filmmaking journeys, alongside expert sessions on drone insurance and flight safety.",
+        descriptionShort:
+          "Drone Film Festival 2026 winners, award-winning film screenings, and sessions on drone insurance and flight safety.",
+        href: "events/udaan-talks-series-1.html",
+        // TODO: replace with event photo (temporary image from the Drone Film Festival 2026 article hero)
+        image: "assets/images/drone-himalayan-peaks.webp",
+        badge: "Talk Series · Completed",
+        tag: "Completed",
+        tagStyle: "green",
+        status: "completed",
+        cta: "View Recap",
+        scheduleNote: "Talk Series",
+        accent: "primary",
+        category: "summit",
+      },
+      {
         id: "kmc-acting-mayor-meeting-2026",
         title: "Meeting with KMC Acting Mayor",
         titleFull: "UDAAN Meeting with Kathmandu Metropolitan City Acting Mayor Sunita Dangol",
         date: "2026-11-06",
         dateLabel: "Friday, 6 November 2026",
         dateShort: { day: "6", month: "Nov", year: "2026" },
-        dateGrid: "NOV 6, 2026",
+        dateGrid: "6 November 2026",
         location: "Kathmandu Metropolitan City Office",
         description:
           "The UDAAN team met Acting Mayor Sunita Dangol to discuss how UDAAN can support and join hands with Kathmandu Metropolitan City on unmanned aircraft technology.",
@@ -32,7 +57,7 @@
         date: "2026-08-27",
         dateLabel: "Thursday, 27 August 2026",
         dateShort: { day: "27", month: "Aug", year: "2026" },
-        dateGrid: "AUG 27, 2026",
+        dateGrid: "27 August 2026",
         location: "Film Development Board, Kathmandu",
         description:
           "UDAAN bid farewell to outgoing Film Development Board Chairman Dinesh DC and presented a plaque of appreciation for the support that helped pave the way for UDAAN's formation.",
@@ -56,7 +81,7 @@
         date: "2026-08-26",
         dateLabel: "From Wednesday, 26 August 2026 (Bhadra 10, 2083)",
         dateShort: { day: "26", month: "Aug", year: "2026" },
-        dateGrid: "AUG 26, 2026",
+        dateGrid: "26 August 2026",
         location: "Rasuwa, Nuwakot, Dhading, Chitwan",
         description:
           "UDAAN drone pilots supported the flood emergency response after NDRRMA asked helicopter and drone associations to help with search and rescue, flying only with official permission.",
@@ -80,7 +105,7 @@
         date: "2026-07-25",
         dateLabel: "Saturday, 25 July 2026",
         dateShort: { day: "25", month: "Jul", year: "2026" },
-        dateGrid: "JUL 25, 2026",
+        dateGrid: "25 July 2026",
         location: "Gokarna Forest Resort, Kathmandu",
         description:
           "UDAAN was a partner of Nepal's first drone film festival, bringing aerial filmmakers and the drone community together. The organisers thanked UDAAN for its support and trust.",
@@ -104,7 +129,7 @@
         date: "2026-04-06",
         dateLabel: "Sunday, 6 April 2026",
         dateShort: { day: "6", month: "Apr", year: "2026" },
-        dateGrid: "APR 6, 2026",
+        dateGrid: "6 April 2026",
         location: "Film Development Board, Kathmandu",
         description:
           "UDAAN technically supervised Film Development Board training for 25 trainees — professionalizing drone use in Nepal's film industry.",
@@ -129,7 +154,7 @@
         date: "2026-01-20",
         dateLabel: "Tuesday, 20 January 2026",
         dateShort: { day: "20", month: "Jan", year: "2026" },
-        dateGrid: "JAN 20, 2026",
+        dateGrid: "20 January 2026",
         location: "Film Development Board of Nepal, Chabahil",
         description:
           "UDAAN hosts a high-level national dialogue bringing together government, regulators, law enforcement, aviation, and the private sector to build a safe, innovative, and sustainable drone ecosystem.",
@@ -155,7 +180,7 @@
         date: "2025-07-19",
         dateLabel: "Saturday, 19 July 2025",
         dateShort: { day: "19", month: "Jul", year: "2025" },
-        dateGrid: "JUL 19, 2025",
+        dateGrid: "19 July 2025",
         location: "Kathmandu, Nepal",
         description:
           "UDAAN's FPV Drone Basic Training Workshop was a resounding success — from FPV systems to hands-on simulator practice with expert trainers from the GarudX Team.",
@@ -272,6 +297,8 @@
       escapeHtml(event.dateShort.day) +
       '</span><span class="text-xs uppercase">' +
       escapeHtml(event.dateShort.month) +
+      '</span><span class="text-xs">' +
+      escapeHtml(event.dateShort.year) +
       '</span></div><div><p class="font-bold text-sm">' +
       escapeHtml(event.title) +
       '</p><p class="text-xs text-on-surface-variant">' +
