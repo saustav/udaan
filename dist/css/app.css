@@ -74,6 +74,12 @@ body {
   color: currentColor;
 }
 
+/* Icon names (e.g. "location_on") are not copied with the text around them */
+.material-symbols-outlined {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .badge-label {
   background-color: #e8ecf7;
   color: #0f2461;
@@ -972,3 +978,203 @@ footer {
 a:hover > .share-ic-facebook, a:hover > .share-ic-whatsapp, a:hover > .share-ic-viber,
 a:hover > .share-ic-linkedin, a:hover > .share-ic-x,
 a:focus-visible > [class*="share-ic-"] { color: currentColor; }
+
+/* —— Printing and "Save as PDF" —— */
+@media print {
+  /* Dark text on white paper; no glass, glow or shadows */
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  [data-udaan-hero] .badge-trust,
+  .udaan-hero .badge-trust,
+  [data-udaan-hero] .badge-trust .material-symbols-outlined,
+  .udaan-hero .badge-trust .material-symbols-outlined {
+    color: #000 !important;
+  }
+
+  .udaan-hero .badge-trust[class*="bg-white"],
+  .udaan-hero [class*="backdrop-blur"],
+  .udaan-hero [class*="rounded-full"][class*="bg-white/10"] {
+    background: transparent !important;
+    border-color: #000 !important;
+  }
+
+  /* The menu bar and "Become a Member" bar would repeat on every sheet and
+     cover text; slider, share, filter and form controls only work on screen */
+  #site-nav,
+  #mobile-member-bar,
+  .udaan-hero__controls,
+  .udaan-hero__overlay,
+  .hero-overlay,
+  .section-deco-icon,
+  [data-udaan-share],
+  [data-udaan-hero] a,
+  div:has(> #events-filter-bar),
+  #contact-form,
+  button {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  main section {
+    padding-top: 6mm !important;
+    padding-bottom: 6mm !important;
+  }
+
+  [class*="sticky"] {
+    position: static !important;
+  }
+
+  /* One-column grids as plain columns: Chrome can draw the next grid row over
+     text that a page break pushed down */
+  main .grid:not([class~="grid-cols-2"]):not([class~="grid-cols-3"]):not([class~="grid-cols-4"]):not([class*="sm:grid-cols-"]) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Hero: first photo as a band, then the title in normal flow */
+  [data-udaan-hero],
+  .udaan-hero {
+    display: block !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  [data-udaan-hero] > .absolute.inset-0,
+  .udaan-hero__media {
+    position: relative !important;
+    height: 6cm;
+  }
+
+  .udaan-hero__slide:first-child {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .udaan-hero__slide:not(:first-child) {
+    display: none !important;
+  }
+
+  [data-udaan-hero] > .absolute.inset-0 img,
+  .udaan-hero__slide img {
+    filter: none;
+  }
+
+  [data-udaan-hero] > .relative.z-10,
+  .udaan-hero__content,
+  .udaan-hero__content .py-16 {
+    padding-top: 4mm !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Captions and labels laid over photos: on a white label instead of a dark fade */
+  .relative > :is(img, :has(> img)) ~ .absolute:not(.inset-0) {
+    background: #fff !important;
+  }
+
+  .relative > :is(img, :has(> img)) ~ span.absolute {
+    padding: 1mm 2mm;
+  }
+
+  /* Where a link leads, for links to other websites in the page text */
+  main a[href^="http"]:not([aria-label])::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  /* Official letters: one per page, as large as fits with the caption,
+     with the address of the full-size copy */
+  .grid:has(> figure a.cursor-zoom-in) {
+    display: block !important;
+  }
+
+  figure:has(> a.cursor-zoom-in) {
+    max-width: 145mm;
+    margin: 0 auto;
+  }
+
+  figure:has(> a.cursor-zoom-in) + figure {
+    margin-top: 6mm;
+  }
+
+  figure > a.cursor-zoom-in::after {
+    content: "Full-size copy: https://udaan.org.np/" attr(href);
+    display: block;
+    padding: 2mm 5mm 0;
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep headings, the small labels above them and section intros with what follows */
+  h1,
+  h2,
+  h3,
+  h4,
+  main span.block:has(+ h2),
+  main div:has(> h2):not(:has(.grid, figure, img)),
+  main .site-container > div:first-child:has(h2):not(:has(.grid, figure, img)) {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  figure,
+  img,
+  tr,
+  blockquote,
+  .shadow-card,
+  .card-interactive {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Footer: name, registration, office and contact details only */
+  footer {
+    margin-top: 6mm !important;
+    border-top: 1pt solid #000;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  footer .grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6mm !important;
+    padding-top: 6mm !important;
+    padding-bottom: 4mm !important;
+  }
+
+  footer .grid > div:nth-child(2),
+  footer .grid > div:nth-child(4),
+  footer .grid > div:first-child > p:last-of-type,
+  footer .grid > div:first-child > div:last-child {
+    display: none !important;
+  }
+
+  footer img {
+    filter: none !important;
+    height: 1.6cm !important;
+  }
+
+  footer .py-6 {
+    padding-top: 3mm !important;
+    padding-bottom: 0 !important;
+    border-color: #000 !important;
+  }
+}
