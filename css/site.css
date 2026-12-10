@@ -889,6 +889,33 @@ footer {
   }
 }
 
+/* Contact form fields: borders and placeholder text readable on the white card
+   (#64748B: 4.76:1 on white, 4.55:1 on the field fill), the site's navy focus
+   outline, and a red border plus message on fields that need fixing */
+.contact-field {
+  border-color: #64748B;
+}
+
+.contact-field::placeholder {
+  color: #64748B;
+  opacity: 1;
+}
+
+.contact-field:focus-visible {
+  outline: 2px solid #142C8D;
+  outline-offset: 2px;
+}
+
+.contact-field[aria-invalid="true"] {
+  border-color: #B91C1C;
+}
+
+.contact-field-error {
+  color: #B91C1C;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
 /* Partner logos — single horizontal row */
 .partner-logos {
   display: flex;
