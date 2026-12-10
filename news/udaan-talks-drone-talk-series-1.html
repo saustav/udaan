@@ -19,8 +19,9 @@
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp previews) -->
 <meta property="og:title" content="UDAAN Talks – Drone Talk Series 1 | UDAAN"/>
 <meta property="og:description" content="UDAAN's first Drone Talk Series featured Drone Film Festival 2026 winners, award-winning film screenings, and sessions on drone insurance and flight safety."/>
-<!-- TODO: replace with event photo. Social card (1200×630) for this article: once the real hero photo is in, run `python3 scripts/update-social-meta.py` to create assets/social/news-udaan-talks-drone-talk-series-1.jpg and point og:image / twitter:image / JSON-LD image at it. Until then the site-wide default image is used. -->
-<meta property="og:image" content="https://udaan.org.np/assets/og-image.jpg"/>
+<meta property="og:image" content="https://udaan.org.np/assets/social/news-udaan-talks-drone-talk-series-1.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="UDAAN Talks – Drone Talk Series 1"/>
 <meta property="og:url" content="https://udaan.org.np/news/udaan-talks-drone-talk-series-1.html"/>
 <meta property="og:type" content="article"/>
@@ -30,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="UDAAN Talks – Drone Talk Series 1 | UDAAN"/>
 <meta name="twitter:description" content="UDAAN's first Drone Talk Series featured Drone Film Festival 2026 winners, award-winning film screenings, and sessions on drone insurance and flight safety."/>
-<meta name="twitter:image" content="https://udaan.org.np/assets/og-image.jpg"/>
+<meta name="twitter:image" content="https://udaan.org.np/assets/social/news-udaan-talks-drone-talk-series-1.jpg"/>
 <meta name="twitter:image:alt" content="UDAAN Talks – Drone Talk Series 1"/>
 
 <!-- Canonical URL -->
@@ -54,7 +55,7 @@
   "headline": "UDAAN Talks – Drone Talk Series 1",
   "description": "UDAAN's first Drone Talk Series featured Drone Film Festival 2026 winners, award-winning film screenings, and sessions on drone insurance and flight safety.",
   "image": [
-    "https://udaan.org.np/assets/og-image.jpg"
+    "https://udaan.org.np/assets/social/news-udaan-talks-drone-talk-series-1.jpg"
   ],
   "author": {
     "@type": "Organization",
@@ -96,10 +97,9 @@
 
 <main class="pt-28">
 
-<!-- TODO: replace with event photo (hero: panel discussion). Temporary image reused from the Drone Film Festival 2026 article hero; update both the slide and the <img> below. -->
-<section class="relative overflow-hidden" data-udaan-hero="detail" data-udaan-slides='[{"src": "assets/images/drone-himalayan-peaks.webp", "alt": "Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu"}]'>
+<section class="relative overflow-hidden" data-udaan-hero="detail" data-udaan-slides='[{"src": "assets/news/udaan-talks-1-panel.webp", "alt": "Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu"}, {"src": "assets/news/udaan-talks-1-stage.webp", "alt": "UDAAN Talks stage with event banners and partner boards at Hotel Yellow Pagoda"}, {"src": "assets/news/udaan-talks-1-group.webp", "alt": "Participants of UDAAN Talks Drone Talk Series 1"}]'>
 <div class="absolute inset-0 z-0">
-<img class="w-full h-full object-cover object-center" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/images/drone-himalayan-peaks.webp" fetchpriority="high" width="512" height="512"/>
+<img class="w-full h-full object-cover object-center" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/news/udaan-talks-1-panel.webp" srcset="assets/news/udaan-talks-1-panel-640.webp 640w, assets/news/udaan-talks-1-panel.webp 1280w" sizes="100vw" fetchpriority="high" width="1280" height="854"/>
 <div class="absolute inset-0 hero-overlay"></div>
 </div>
 <div class="relative z-10 site-gutter w-full py-16 md:py-24">
@@ -168,6 +168,10 @@ Winners of Nepal's first Drone Film Festival share their stories, alongside sess
 <h3 class="text-on-surface text-2xl font-headline font-bold pt-4">Meet the Drone Film Festival Winners</h3>
 <p>The highlight of the day was a conversation with the first, second and third-place winners of Nepal's first Drone Film Festival 2026. Moderated by UDAAN Chairperson Raj Bhai Suwal, the session featured Ashish Maharjan, Uttam Thapa Magar and Kedar Dahal. They spoke about drone cinematography, aerial videography, visual storytelling and the challenges of filmmaking with drones, and about the growing role of drones in Nepali film and video production.</p>
 <p>The festival entries were judged by Raj Bhai Suwal Maharjan <!-- TODO: verify name --> and Sasin Baniya<!-- TODO: verify name -->.</p>
+<figure class="bg-surface-bright rounded-2xl overflow-hidden border border-outline-variant shadow-card">
+<img class="w-full h-auto" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/news/udaan-talks-1-panel.webp" srcset="assets/news/udaan-talks-1-panel-640.webp 640w, assets/news/udaan-talks-1-panel.webp 1280w" sizes="(min-width: 768px) 54vw, 92vw" loading="lazy" width="1280" height="854"/>
+<figcaption class="px-5 py-4 text-sm text-on-surface-variant">Kedar Dahal, third-place winner for &ldquo;Living Canvas of Nepal&rdquo;, in conversation with UDAAN Chairperson Raj Bhai Suwal.</figcaption>
+</figure>
 
 <h3 class="text-on-surface text-2xl font-headline font-bold pt-4">Award-Winning Films Screened</h3>
 <p>Three winning films were screened for participants:</p>
@@ -177,35 +181,22 @@ Winners of Nepal's first Drone Film Festival share their stories, alongside sess
 <li class="flex gap-4 bg-surface-bright rounded-xl p-5 border border-outline-variant shadow-card"><span class="material-symbols-outlined text-primary shrink-0 mt-0.5">movie</span><div><strong class="text-on-surface">Living Canvas of Nepal</strong> (Third) — Nepal's landscapes, geography and diversity seen from a drone's point of view.</div></li>
 </ol>
 <p>An open Q&amp;A between the filmmakers and the audience followed the screenings.</p>
-<!-- TODO: replace with event photo (film screening). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <figure class="bg-surface-bright rounded-2xl overflow-hidden border border-outline-variant shadow-card">
-<img class="w-full h-72 md:h-80 object-cover" alt="Audience watching an aerial drone film screening" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
-<figcaption class="px-5 py-4 text-sm text-on-surface-variant">Screening of the festival's winning films.</figcaption>
+<img class="w-full h-auto" alt="A participant asks a question during the open Q&amp;A at UDAAN Talks" src="assets/news/udaan-talks-1-qa.webp" srcset="assets/news/udaan-talks-1-qa-640.webp 640w, assets/news/udaan-talks-1-qa.webp 1280w" sizes="(min-width: 768px) 54vw, 92vw" loading="lazy" width="1280" height="854"/>
+<figcaption class="px-5 py-4 text-sm text-on-surface-variant">A participant asks a question during the open Q&amp;A.</figcaption>
 </figure>
 
 <h3 class="text-on-surface text-2xl font-headline font-bold pt-4">Flying Safe and Insured</h3>
 <p>Vibhu Gautam<!-- TODO: verify name -->, Underwriter at SALICO Insurance, explained why drone insurance matters. He covered the risks operators face during flights and how insurance can help manage them.</p>
 <p>DSP Ramesh Shah briefed participants on safety precautions for drone operation, flight-safety rules and the ban on flying in restricted areas. He stressed the importance of following the regulations and safety standards that apply to every flight.</p>
-<div class="grid sm:grid-cols-2 gap-6">
-<!-- TODO: replace with event photo (insurance session). Temporary image reused from the Drone Film Festival 2026 article hero. -->
-<figure class="bg-surface-bright rounded-2xl overflow-hidden border border-outline-variant shadow-card">
-<img class="w-full h-72 md:h-80 object-cover" alt="SALICO Insurance underwriter presenting on drone insurance" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
-<figcaption class="px-5 py-4 text-sm text-on-surface-variant">Vibhu Gautam <!-- TODO: verify name --> on managing drone operation risks through insurance.</figcaption>
-</figure>
-<!-- TODO: replace with event photo (safety briefing). Temporary image reused from the Drone Film Festival 2026 article hero. -->
-<figure class="bg-surface-bright rounded-2xl overflow-hidden border border-outline-variant shadow-card">
-<img class="w-full h-72 md:h-80 object-cover" alt="DSP Ramesh Shah briefing drone operators on flight safety" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
-<figcaption class="px-5 py-4 text-sm text-on-surface-variant">DSP Ramesh Shah on safety rules and restricted areas.</figcaption>
-</figure>
-</div>
+<!-- TODO: add photos of the insurance (Vibhu Gautam) and safety (DSP Ramesh Shah) sessions if available -->
 <p>Together, these sessions linked the creative side of drones with their safe, responsible and legal use.</p>
 
 <h3 class="text-on-surface text-2xl font-headline font-bold pt-4">Why It Matters</h3>
 <p>UDAAN was a partner of <a class="text-primary font-semibold hover:underline" href="news/drone-film-festival-2026.html">Nepal's first Drone Film Festival 2026</a>, which gave filmmakers, technology enthusiasts and the drone community a shared stage. <em>UDAAN Talks</em> builds on that, connecting drones not just with flying and equipment but with creativity, art, culture, tourism and business. UDAAN expects the series to help Nepali drone operators share knowledge and skills and to strengthen the future of drone cinematography in Nepal.</p>
 <p>UDAAN thanks all guests, speakers, participants, sponsors and supporting organisations for making the programme a success.</p>
-<!-- TODO: replace with event photo (group photo). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <figure class="bg-surface-bright rounded-2xl overflow-hidden border border-outline-variant shadow-card">
-<img class="w-full h-72 md:h-80 object-cover" alt="Participants of UDAAN Talks Drone Talk Series 1" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
+<img class="w-full h-auto" alt="Participants of UDAAN Talks Drone Talk Series 1" src="assets/news/udaan-talks-1-group.webp" srcset="assets/news/udaan-talks-1-group-640.webp 640w, assets/news/udaan-talks-1-group.webp 1280w" sizes="(min-width: 768px) 54vw, 92vw" loading="lazy" width="1280" height="854"/>
 <figcaption class="px-5 py-4 text-sm text-on-surface-variant">Speakers and participants of the first UDAAN Talks.</figcaption>
 </figure>
 <p class="text-base"><strong class="text-on-surface">Related:</strong> <a class="text-primary font-semibold hover:underline" href="news/drone-film-festival-2026.html">Drone Film Festival 2026</a> &middot; <a class="text-primary font-semibold hover:underline" href="events.html">Events</a> &middot; <a class="text-primary font-semibold hover:underline" href="/join/">Become a Member</a></p>
@@ -216,10 +207,9 @@ Winners of Nepal's first Drone Film Festival share their stories, alongside sess
 <!-- udaan-share:end -->
 </div>
 <div class="md:col-span-5">
-<!-- TODO: replace with event photo (panel discussion, same photo as the hero). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <figure class="bg-surface-bright rounded-2xl overflow-hidden border border-outline-variant shadow-card">
-<img class="w-full h-72 md:h-80 object-cover" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
-<figcaption class="px-5 py-4 text-sm text-on-surface-variant">Drone Film Festival 2026 winners in conversation with UDAAN Chairperson Raj Bhai Suwal.</figcaption>
+<img class="w-full h-auto" alt="Ashish Maharjan speaking at UDAAN Talks in front of a slide naming him first-place winner for Faraway – Manang" src="assets/news/udaan-talks-1-ashish-maharjan.webp" srcset="assets/news/udaan-talks-1-ashish-maharjan-640.webp 640w, assets/news/udaan-talks-1-ashish-maharjan.webp 1280w" sizes="(min-width: 768px) 37vw, 92vw" loading="lazy" width="1280" height="854"/>
+<figcaption class="px-5 py-4 text-sm text-on-surface-variant">Ashish Maharjan, first-place winner for &ldquo;Faraway – Manang&rdquo;, shares his filmmaking journey.</figcaption>
 </figure>
 <div class="h-8"></div>
 <div class="bg-surface-bright rounded-2xl p-8 border border-outline-variant shadow-card">

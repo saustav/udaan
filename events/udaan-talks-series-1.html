@@ -19,8 +19,9 @@
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp previews) -->
 <meta property="og:title" content="UDAAN Talks – Drone Talk Series 1 | UDAAN"/>
 <meta property="og:description" content="UDAAN Talks – Drone Talk Series 1, 8 December 2026 at Hotel Yellow Pagoda, Kathmandu: Drone Film Festival 2026 winners, film screenings, and sessions on drone insurance and flight safety."/>
-<!-- TODO: replace with event photo. Social card (1200×630) for this page: once the real hero photo is in, run `python3 scripts/update-social-meta.py` to create assets/social/events-udaan-talks-series-1.jpg and point og:image / twitter:image / JSON-LD image at it. Until then the site-wide default image is used. -->
-<meta property="og:image" content="https://udaan.org.np/assets/og-image.jpg"/>
+<meta property="og:image" content="https://udaan.org.np/assets/social/events-udaan-talks-series-1.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="UDAAN Talks – Drone Talk Series 1"/>
 <meta property="og:url" content="https://udaan.org.np/events/udaan-talks-series-1.html"/>
 <meta property="og:type" content="website"/>
@@ -30,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="UDAAN Talks – Drone Talk Series 1 | UDAAN"/>
 <meta name="twitter:description" content="UDAAN Talks – Drone Talk Series 1, 8 December 2026 at Hotel Yellow Pagoda, Kathmandu: Drone Film Festival 2026 winners, film screenings, and sessions on drone insurance and flight safety."/>
-<meta name="twitter:image" content="https://udaan.org.np/assets/og-image.jpg"/>
+<meta name="twitter:image" content="https://udaan.org.np/assets/social/events-udaan-talks-series-1.jpg"/>
 <meta name="twitter:image:alt" content="UDAAN Talks – Drone Talk Series 1"/>
 
 <!-- Canonical URL -->
@@ -67,7 +68,7 @@
     }
   },
   "image": [
-    "https://udaan.org.np/assets/og-image.jpg"
+    "https://udaan.org.np/assets/social/events-udaan-talks-series-1.jpg"
   ],
   "organizer": {
     "@type": "Organization",
@@ -91,10 +92,9 @@
 <main class="pt-28">
 
 <!-- Hero -->
-<!-- TODO: replace with event photo (hero: panel discussion). Temporary image reused from the Drone Film Festival 2026 article hero; update both the slide and the <img> below. -->
-<section class="relative overflow-hidden" data-udaan-hero="detail" data-udaan-slides='[{"src":"assets/images/drone-himalayan-peaks.webp","alt":"Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu"}]'>
+<section class="relative overflow-hidden" data-udaan-hero="detail" data-udaan-slides='[{"src": "assets/news/udaan-talks-1-panel.webp", "alt": "Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu"}, {"src": "assets/news/udaan-talks-1-stage.webp", "alt": "UDAAN Talks stage with event banners and partner boards at Hotel Yellow Pagoda"}]'>
 <div class="absolute inset-0 z-0">
-<img class="w-full h-full object-cover" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/images/drone-himalayan-peaks.webp" fetchpriority="high" width="512" height="512"/>
+<img class="w-full h-full object-cover" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/news/udaan-talks-1-panel.webp" srcset="assets/news/udaan-talks-1-panel-640.webp 640w, assets/news/udaan-talks-1-panel.webp 1280w" sizes="100vw" fetchpriority="high" width="1280" height="854"/>
 <div class="absolute inset-0 hero-overlay"></div>
 </div>
 <div class="relative z-10 site-gutter w-full py-16 md:py-24">
@@ -227,32 +227,38 @@ UDAAN held the first edition of its new talk series at Hotel Yellow Pagoda, Jama
 <div class="mb-12">
 <span class="text-primary text-sm font-semibold tracking-widest uppercase mb-4 block">Event Gallery</span>
 <h2 class="text-3xl md:text-4xl font-headline font-bold tracking-tight mb-4">Moments from UDAAN Talks</h2>
-<p class="text-on-surface-variant max-w-lg">The winners&rsquo; panel, film screenings and expert sessions at Hotel Yellow Pagoda, Kathmandu.</p>
+<p class="text-on-surface-variant max-w-lg">The winners&rsquo; panel, open Q&amp;A and participants at Hotel Yellow Pagoda, Kathmandu.</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- TODO: replace with event photo (panel discussion). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <div class="md:col-span-2 relative overflow-hidden rounded-2xl h-72 md:h-80 border border-outline-variant shadow-card">
-<img class="w-full h-full object-cover" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
+<img class="w-full h-full object-cover" alt="Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu" src="assets/news/udaan-talks-1-panel.webp" srcset="assets/news/udaan-talks-1-panel-640.webp 640w, assets/news/udaan-talks-1-panel.webp 1280w" sizes="(min-width: 768px) 62vw, 92vw" loading="lazy" width="1280" height="854"/>
 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
 <span class="absolute bottom-6 left-6 text-white font-semibold">Winners&rsquo; Panel</span>
 </div>
-<!-- TODO: replace with event photo (film screening). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <div class="relative overflow-hidden rounded-2xl h-72 md:h-80 border border-outline-variant shadow-card">
-<img class="w-full h-full object-cover" alt="Audience watching an aerial drone film screening" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
+<img class="w-full h-full object-cover" alt="Ashish Maharjan speaking at UDAAN Talks in front of a slide naming him first-place winner for Faraway – Manang" src="assets/news/udaan-talks-1-ashish-maharjan.webp" srcset="assets/news/udaan-talks-1-ashish-maharjan-640.webp 640w, assets/news/udaan-talks-1-ashish-maharjan.webp 1280w" sizes="(min-width: 768px) 30vw, 92vw" loading="lazy" width="1280" height="854"/>
 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
-<span class="absolute bottom-6 left-6 text-white font-semibold">Film Screenings</span>
+<span class="absolute bottom-6 left-6 text-white font-semibold">Ashish Maharjan</span>
 </div>
-<!-- TODO: replace with event photo (expert sessions: insurance and safety). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <div class="relative overflow-hidden rounded-2xl h-72 md:h-80 border border-outline-variant shadow-card">
-<img class="w-full h-full object-cover" alt="DSP Ramesh Shah briefing drone operators on flight safety" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
+<img class="w-full h-full object-cover" alt="A participant asks a question during the open Q&amp;A at UDAAN Talks" src="assets/news/udaan-talks-1-qa.webp" srcset="assets/news/udaan-talks-1-qa-640.webp 640w, assets/news/udaan-talks-1-qa.webp 1280w" sizes="(min-width: 768px) 30vw, 92vw" loading="lazy" width="1280" height="854"/>
 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
-<span class="absolute bottom-6 left-6 text-white font-semibold">Expert Sessions</span>
+<span class="absolute bottom-6 left-6 text-white font-semibold">Open Q&amp;A</span>
 </div>
-<!-- TODO: replace with event photo (group photo). Temporary image reused from the Drone Film Festival 2026 article hero. -->
 <div class="md:col-span-2 relative overflow-hidden rounded-2xl h-72 md:h-80 border border-outline-variant shadow-card">
-<img class="w-full h-full object-cover" alt="Participants of UDAAN Talks Drone Talk Series 1" src="assets/images/drone-himalayan-peaks.webp" loading="lazy" width="512" height="512"/>
+<img class="w-full h-full object-cover" alt="Participants of UDAAN Talks Drone Talk Series 1" src="assets/news/udaan-talks-1-group.webp" srcset="assets/news/udaan-talks-1-group-640.webp 640w, assets/news/udaan-talks-1-group.webp 1280w" sizes="(min-width: 768px) 62vw, 92vw" loading="lazy" width="1280" height="854"/>
 <div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
 <span class="absolute bottom-6 left-6 text-white font-semibold">Speakers &amp; Participants</span>
+</div>
+<div class="md:col-span-2 relative overflow-hidden rounded-2xl h-72 md:h-80 border border-outline-variant shadow-card">
+<img class="w-full h-full object-cover" alt="UDAAN Talks stage with event banners and partner boards at Hotel Yellow Pagoda" src="assets/news/udaan-talks-1-stage.webp" srcset="assets/news/udaan-talks-1-stage-640.webp 640w, assets/news/udaan-talks-1-stage.webp 1280w" sizes="(min-width: 768px) 62vw, 92vw" loading="lazy" width="1280" height="854"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
+<span class="absolute bottom-6 left-6 text-white font-semibold">The Stage</span>
+</div>
+<div class="relative overflow-hidden rounded-2xl h-72 md:h-80 border border-outline-variant shadow-card">
+<img class="w-full h-full object-cover" alt="Participants listening during UDAAN Talks at Hotel Yellow Pagoda" src="assets/news/udaan-talks-1-audience.webp" srcset="assets/news/udaan-talks-1-audience-640.webp 640w, assets/news/udaan-talks-1-audience.webp 1280w" sizes="(min-width: 768px) 30vw, 92vw" loading="lazy" width="1280" height="854"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
+<span class="absolute bottom-6 left-6 text-white font-semibold">Participants</span>
 </div>
 </div>
 </div>

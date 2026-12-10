@@ -11,8 +11,7 @@
           "Winners of Nepal's first Drone Film Festival shared their aerial filmmaking journeys at the first UDAAN Talks, with sessions on drone insurance and flight safety.",
         href: "news/udaan-talks-drone-talk-series-1.html",
         linkLabel: "Read More",
-        // TODO: replace with event photo (temporary image from the Drone Film Festival 2026 article hero)
-        image: "assets/images/drone-himalayan-peaks.webp",
+        image: "assets/news/udaan-talks-1-panel-640.webp",
         imageAlt: "Panel discussion at UDAAN Talks Drone Talk Series 1, Hotel Yellow Pagoda, Kathmandu",
         hashtags: "#UDAANTalks #DroneTalkSeries #DroneFilmFestival #AerialCinematography #FlySafeNepal",
       },

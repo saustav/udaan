@@ -15,8 +15,7 @@
         descriptionShort:
           "Drone Film Festival 2026 winners, award-winning film screenings, and sessions on drone insurance and flight safety.",
         href: "events/udaan-talks-series-1.html",
-        // TODO: replace with event photo (temporary image from the Drone Film Festival 2026 article hero)
-        image: "assets/images/drone-himalayan-peaks.webp",
+        image: "assets/news/udaan-talks-1-panel.webp",
         badge: "Talk Series · Completed",
         tag: "Completed",
         tagStyle: "green",
