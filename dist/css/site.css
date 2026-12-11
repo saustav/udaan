@@ -1511,3 +1511,12 @@ a:focus-visible > [class*="share-ic-"] { color: currentColor; }
     border-color: #000 !important;
   }
 }
+
+/* About page callout: between 768px and 1023px the image spans the full
+   container, so md:-left-8 (32px) pushed the tile 8px past the screen edge.
+   Use the container's 24px padding as the limit until the two-column layout. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .about-callout {
+    left: -1.5rem;
+  }
+}
